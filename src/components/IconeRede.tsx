@@ -13,10 +13,9 @@ const CARTA = (
   </>
 )
 
-const PENA = (
+const CODIGO = (
   <>
-    <path d="M12 2l6 8-6 12-6-12z" />
-    <circle cx="12" cy="11" r="1.6" fill="currentColor" />
+    <path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 4.5l-3 15" />
   </>
 )
 
@@ -47,7 +46,7 @@ export function IconeRede({ nome }: { nome: NomeRede }) {
       <>
         <Svg tamanho={28}>{INSTAGRAM}</Svg>
         <span className="rede-autora__selo">
-          <Svg tamanho={14} traco={2.6}>{nome === 'instagramFome' ? CARTA : PENA}</Svg>
+          <Svg tamanho={14} traco={2.6}>{nome === 'instagramFome' ? CARTA : CODIGO}</Svg>
         </span>
       </>
     )

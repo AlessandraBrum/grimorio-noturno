@@ -1,3 +1,4 @@
+import { CartaoAutora } from '../components/CartaoAutora'
 import { Icone } from '../components/Icone'
 import { FimDeSecao } from '../components/SetaTopo'
 import { usePreferencias } from '../contexto/usePreferencias'
@@ -25,6 +26,8 @@ export function Ajuda() {
           </details>
         ))}
       </div>
+
+      <CartaoAutora idTitulo="ajuda-autora" />
 
       <ul className="lista-links ajuda__links">
         <li><a className="botao-principal ajuda__contato" href="#contato">{t.abas.contato}</a></li>
