@@ -1370,6 +1370,62 @@ body::before {
   box-shadow: var(--brilho);
 }
 
+.redes-autora {
+  list-style: none;
+  margin: var(--espaco-2) 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.rede-autora {
+  position: relative;
+  width: 52px;
+  height: 52px;
+  display: grid;
+  place-items: center;
+  border-radius: 15px;
+  border: 2px solid var(--rosa);
+  background: var(--veu-alto);
+  color: var(--tinta);
+}
+
+.rede-autora:hover {
+  color: var(--tinta);
+  box-shadow: var(--brilho);
+}
+
+.rede-autora--instagramFome,
+.rede-autora--instagramDev {
+  border: 0;
+  color: var(--noite);
+}
+
+.rede-autora--instagramFome {
+  --cor-rede: var(--rosa);
+  background: var(--cor-rede);
+}
+
+.rede-autora--instagramDev {
+  --cor-rede: var(--lua);
+  background: var(--cor-rede);
+}
+
+.rede-autora__selo {
+  position: absolute;
+  right: -8px;
+  bottom: -8px;
+  width: 26px;
+  height: 26px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 2px solid var(--cor-rede);
+  background: var(--veu);
+  color: var(--cor-rede);
+}
+
 .sobre-suite {
   display: flex;
   align-items: center;

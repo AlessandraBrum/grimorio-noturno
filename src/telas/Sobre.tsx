@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { Icone } from '../components/Icone'
+import { IconeRede } from '../components/IconeRede'
 import { NomeDoJogo } from '../components/NomeDoJogo'
 import { FimDeSecao } from '../components/SetaTopo'
 import { usePreferencias } from '../contexto/usePreferencias'
@@ -9,10 +10,15 @@ const LUNA_SOFTWARES = 'https://lunasoftwares.com/'
 const SUITE_LUNA = 'https://www.lunasoftwares.com/'
 
 const LINKS_DA_AUTORA = [
-  { chave: 'portfolio', href: 'https://links.alessandrabrum.com/' },
-  { chave: 'linkedin', href: 'https://linkedin.com/in/AlessandraBrum' },
-  { chave: 'github', href: 'https://github.com/AlessandraBrum' },
   { chave: 'lunaSite', href: LUNA_SOFTWARES },
+] as const
+
+const REDES_DA_AUTORA = [
+  { chave: 'instagramFome', rede: 'instagramFome', href: 'https://www.instagram.com/brumphomet/' },
+  { chave: 'instagramDev', rede: 'instagramDev', href: 'https://www.instagram.com/brum.dev.ux/' },
+  { chave: 'linkedin', rede: 'linkedin', href: 'https://linkedin.com/in/AlessandraBrum' },
+  { chave: 'portfolio', rede: 'portfolio', href: 'https://links.alessandrabrum.com/' },
+  { chave: 'github', rede: 'github', href: 'https://github.com/AlessandraBrum' },
 ] as const
 
 const EMAIL_DE_CONTATO = 'ambuxedev@gmail.com'
@@ -106,6 +112,16 @@ export function Sobre() {
           <LinkExterno href={PORTFOLIO} texto={s.autoraNome} aviso={s.novaAba} />
           {s.autoraTexto}
         </p>
+        <ul className="redes-autora" aria-label={s.redes}>
+          {REDES_DA_AUTORA.map((link) => (
+            <li key={link.chave}>
+              <a href={link.href} target="_blank" rel="noopener noreferrer" className={`rede-autora rede-autora--${link.rede}`}>
+                <IconeRede nome={link.rede} />
+                <span className="visualmente-oculto">{s[link.chave]} {s.novaAba}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
         <ul className="botoes-links">
           {LINKS_DA_AUTORA.filter((link) => link.href).map((link) => (
             <li key={link.chave}>
