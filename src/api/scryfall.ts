@@ -1,4 +1,4 @@
-import type { Card, Idioma } from '../types/card'
+import type { Card, FaceDaCarta, Idioma } from '../types/card'
 
 const BASE = 'https://api.scryfall.com'
 const INTERVALO_MINIMO_MS = 100
@@ -72,6 +72,8 @@ interface CartaScryfall {
   oracle_id?: string
   name: string
   lang: string
+  layout?: string
+  color_identity?: string[]
   printed_name?: string
   type_line?: string
   printed_type_line?: string
@@ -104,8 +106,28 @@ interface ListaScryfall<T> {
   data: T[]
 }
 
+const LAYOUTS_DUPLA_FACE = new Set(['transform', 'modal_dfc', 'double_faced', 'meld', 'reversible_card'])
+
+function converterFaces(dados: CartaScryfall): FaceDaCarta[] | undefined {
+  const faces = dados.card_faces
+  if (!faces || faces.length < 2) return undefined
+  return faces.map((face) => ({
+    name: face.name,
+    printedName: face.printed_name,
+    typeLine: face.type_line ?? '',
+    printedTypeLine: face.printed_type_line,
+    manaCost: face.mana_cost ?? '',
+    oracleText: face.oracle_text ?? '',
+    printedText: face.printed_text,
+    power: face.power,
+    toughness: face.toughness,
+    imageUrl: face.image_uris?.normal ?? dados.image_uris?.normal,
+  }))
+}
+
 function converter(dados: CartaScryfall): Card {
   const face = dados.card_faces?.[0]
+  const faces = converterFaces(dados)
   return {
     id: dados.id,
     oracleId: dados.oracle_id ?? face?.oracle_id,
@@ -124,6 +146,31 @@ function converter(dados: CartaScryfall): Card {
     setName: dados.set_name,
     rarity: dados.rarity,
     imageUrl: dados.image_uris?.normal ?? face?.image_uris?.normal,
+    faces,
+    duplaFace: !!faces && (LAYOUTS_DUPLA_FACE.has(dados.layout ?? '') || dados.card_faces!.every((parte) => !!parte.image_uris)),
+    cores: dados.color_identity,
+  }
+}
+
+function indiceDaFace(nome: string, carta: Card) {
+  if (!carta.faces) return undefined
+  const procurado = normalizar(nome)
+  const indice = carta.faces.findIndex((face) => [face.name, face.printedName].some((opcao) => !!opcao && normalizar(opcao) === procurado))
+  return indice >= 0 ? indice : 0
+}
+
+function comFaceInicial(carta: Card, nome: string): Card {
+  return carta.faces ? { ...carta, faceInicial: indiceDaFace(nome, carta) } : carta
+}
+
+function semTextoImpresso(carta: Card): Card {
+  return {
+    ...carta,
+    lang: 'en',
+    printedName: undefined,
+    printedTypeLine: undefined,
+    printedText: undefined,
+    faces: carta.faces?.map((face) => ({ ...face, printedName: undefined, printedTypeLine: undefined, printedText: undefined })),
   }
 }
 
@@ -142,31 +189,25 @@ const cartasIdentificadas = new Map<string, CartaScryfall>()
 export async function buscarCarta(nome: string, idioma: Idioma): Promise<Card> {
   const chave = idioma + ':' + nome.trim().toLowerCase()
   const guardada = cartasPorIdioma.get(chave)
-  if (guardada) return guardada
+  if (guardada) return comFaceInicial(guardada, nome)
   const dados = cartasIdentificadas.get(chave)
     ?? (idioma === 'pt' ? await buscarNomeExato(nome, idioma) : undefined)
     ?? await pedir<CartaScryfall>('/cards/named?exact=' + encodeURIComponent(nome.trim()))
   const original = converter(dados)
   if (dados.lang === idioma && (idioma === 'en' || temTextoEmPortugues(original))) {
     cartasPorIdioma.set(chave, original)
-    return original
+    return comFaceInicial(original, nome)
   }
-  const emIngles: Card = {
-    ...original,
-    lang: 'en',
-    printedName: undefined,
-    printedTypeLine: undefined,
-    printedText: undefined,
-  }
+  const emIngles = semTextoImpresso(original)
 
   try {
     const dadosLocalizados = await buscarNomeExato(original.name, idioma)
     const localizada = dadosLocalizados ? converter(dadosLocalizados) : undefined
     const resultado = localizada ?? (idioma === 'pt' ? await adaptarParaPortugues(emIngles) : emIngles)
     cartasPorIdioma.set(chave, resultado)
-    return resultado
+    return comFaceInicial(resultado, nome)
   } catch {
-    return emIngles
+    return comFaceInicial(emIngles, nome)
   }
 }
 
@@ -181,9 +222,21 @@ async function adaptarParaPortugues(carta: Card): Promise<Card> {
       return {}
     }))
   }
-  const face = (await traducoes.get(grupo)!)[carta.oracleId]?.[0]
+  const adaptadas = (await traducoes.get(grupo)!)[carta.oracleId]
+  const face = adaptadas?.[0]
   if (!face) return carta
-  return { ...carta, lang: 'pt', printedTypeLine: face.t || undefined, printedText: face.x || undefined, adaptada: true }
+  return {
+    ...carta,
+    lang: 'pt',
+    printedTypeLine: face.t || undefined,
+    printedText: face.x || undefined,
+    adaptada: true,
+    faces: carta.faces?.map((parte, indice) => ({
+      ...parte,
+      printedTypeLine: adaptadas[indice]?.t || undefined,
+      printedText: adaptadas[indice]?.x || undefined,
+    })),
+  }
 }
 
 async function buscarNomeExato(nome: string, idioma: Idioma): Promise<CartaScryfall | undefined> {
@@ -264,6 +317,22 @@ function avaliarNome(texto: string, carta: CartaScryfall, idioma: Idioma) {
   return Math.max(...nomes.map((nome) => semelhanca(texto, nome)))
 }
 
+function nomeDaFace(texto: string, carta: CartaScryfall, idioma: Idioma) {
+  const faces = carta.card_faces
+  if (!faces || faces.length < 2) return carta.name
+  const nota = (face: NonNullable<CartaScryfall['card_faces']>[number]) => Math.max(
+    semelhanca(texto, face.name),
+    idioma === carta.lang && face.printed_name ? semelhanca(texto, face.printed_name) : 0,
+  )
+  return faces.reduce((melhor, face) => (nota(face) > nota(melhor) ? face : melhor)).name
+}
+
+function guardarIdentificada(carta: CartaScryfall, idioma: Idioma) {
+  for (const nome of [carta.name, ...(carta.card_faces ?? []).map((face) => face.name)]) {
+    cartasIdentificadas.set(idioma + ':' + nome.toLowerCase(), carta)
+  }
+}
+
 function tiposDaCarta(carta: CartaScryfall, idioma: Idioma) {
   return [carta, ...(carta.card_faces ?? [])]
     .flatMap((face) => [face.type_line, idioma === carta.lang ? face.printed_type_line : undefined])
@@ -279,8 +348,8 @@ async function procurarTexto(texto: string, idioma: Idioma, origem: 'voz' | 'cam
   try {
     const carta = (idioma === 'pt' ? await buscarNomeExato(texto, idioma) : undefined)
       ?? await pedir<CartaScryfall>(`/cards/named?fuzzy=${encodeURIComponent(texto)}`)
-    cartasIdentificadas.set(idioma + ':' + carta.name.toLowerCase(), carta)
-    achado = { nomes: [carta.name], pontuacao: avaliarNome(texto, carta, idioma), tipos: tiposDaCarta(carta, idioma) }
+    guardarIdentificada(carta, idioma)
+    achado = { nomes: [nomeDaFace(texto, carta, idioma)], pontuacao: avaliarNome(texto, carta, idioma), tipos: tiposDaCarta(carta, idioma) }
   } catch (erro) {
     if (!(erro instanceof CartaNaoEncontrada)) throw erro
   }
@@ -291,13 +360,11 @@ async function procurarTexto(texto: string, idioma: Idioma, origem: 'voz' | 'cam
         .map((carta) => ({ carta, pontuacao: avaliarNome(texto, carta, idioma) }))
         .sort((a, b) => b.pontuacao - a.pontuacao)
         .slice(0, 3)
-      for (const { carta } of encontradas) {
-        cartasIdentificadas.set(idioma + ':' + carta.name.toLowerCase(), carta)
-      }
+      for (const { carta } of encontradas) guardarIdentificada(carta, idioma)
       const primeira = encontradas[0]
       if (primeira && primeira.pontuacao >= achado.pontuacao) {
         achado = {
-          nomes: encontradas.map(({ carta }) => carta.name),
+          nomes: encontradas.map(({ carta }) => nomeDaFace(texto, carta, idioma)),
           pontuacao: primeira.pontuacao,
           tipos: tiposDaCarta(primeira.carta, idioma),
           ambigua: encontradas.some(({ carta, pontuacao }) => carta.name !== primeira.carta.name && primeira.pontuacao - pontuacao < 0.08),

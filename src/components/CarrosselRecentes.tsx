@@ -2,6 +2,7 @@ import { useRef } from 'react'
 import { usePreferencias } from '../contexto/usePreferencias'
 import type { Card } from '../types/card'
 import { Icone } from './Icone'
+import { nomeDaCarta } from '../utils/nomeDaCarta'
 
 export function CarrosselRecentes({ aoAbrir }: { aoAbrir: (carta: Card) => void }) {
   const { t, recentes } = usePreferencias()
@@ -51,7 +52,7 @@ export function CarrosselRecentes({ aoAbrir }: { aoAbrir: (carta: Card) => void 
                 ) : (
                   <span className="carrossel__imagem" />
                 )}
-                <span lang={carta.lang === 'pt' ? 'pt-BR' : 'en'}>{carta.printedName ?? carta.name}</span>
+                <span lang={carta.lang === 'pt' ? 'pt-BR' : 'en'}>{nomeDaCarta(carta)}</span>
               </a>
             </li>
           ))}

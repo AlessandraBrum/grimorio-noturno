@@ -3,6 +3,7 @@ import { buscarCarta, SemConexao, ServicoDeCartasIndisponivel } from '../api/scr
 import { usePreferencias } from '../contexto/usePreferencias'
 import type { Card } from '../types/card'
 import { Icone } from './Icone'
+import { nomeDaCarta } from '../utils/nomeDaCarta'
 
 interface Props {
   candidatos: string[]
@@ -39,7 +40,7 @@ export function ConfirmarCarta({ candidatos, aoAbrir, aoRecomecar }: Props) {
   }, [escolhido])
 
   const outros = candidatos.filter((nome) => nome !== escolhido)
-  const nome = carta ? carta.printedName ?? carta.name : escolhido
+  const nome = carta ? nomeDaCarta(carta) : escolhido
 
   return (
     <section className="painel confirmar" aria-labelledby="titulo-confirmar">

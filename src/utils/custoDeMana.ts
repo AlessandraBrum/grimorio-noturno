@@ -85,3 +85,9 @@ export function custoEmPalavras(custo: string, idioma: Idioma): string {
   const frase = juntar(partes, idioma)
   return partes.length > 1 && !temX ? `${frase} (${total} ${p.total})` : frase
 }
+
+export function coresEmPalavras(cores: string[], idioma: Idioma): string {
+  const validas = cores.filter(ehCor).sort((a, b) => 'WUBRGC'.indexOf(a) - 'WUBRGC'.indexOf(b))
+  if (validas.length === 0) return NOMES_CORES[idioma].C[0]
+  return juntar(validas.map((cor) => NOMES_CORES[idioma][cor][0]), idioma)
+}

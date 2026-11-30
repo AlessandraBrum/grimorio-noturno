@@ -17,6 +17,39 @@ export const CARTA_FALSA = {
   image_uris: { normal: 'https://cards.scryfall.io/normal/teste.png' },
 }
 
+export const CARTA_DUPLA_FALSA = {
+  object: 'card',
+  id: '00000000-0000-0000-0000-000000000002',
+  name: 'Archangel Avacyn // Avacyn, the Purifier',
+  lang: 'en',
+  layout: 'transform',
+  color_identity: ['R', 'W'],
+  keywords: ['Flash', 'Flying', 'Vigilance'],
+  artist: 'Artista de Teste',
+  set_name: 'Conjunto de Teste',
+  rarity: 'mythic',
+  card_faces: [
+    {
+      name: 'Archangel Avacyn',
+      mana_cost: '{3}{W}{W}',
+      type_line: 'Legendary Creature — Angel',
+      oracle_text: 'Flash\nFlying, vigilance',
+      power: '4',
+      toughness: '4',
+      image_uris: { normal: 'https://cards.scryfall.io/normal/frente.png' },
+    },
+    {
+      name: 'Avacyn, the Purifier',
+      mana_cost: '',
+      type_line: 'Legendary Creature — Angel',
+      oracle_text: 'Flying',
+      power: '6',
+      toughness: '5',
+      image_uris: { normal: 'https://cards.scryfall.io/normal/verso.png' },
+    },
+  ],
+}
+
 const NOMES = ['Midnight Owl', 'Midnight Oil', 'Midnight Haunting']
 
 const CATALOGO = [
@@ -24,6 +57,7 @@ const CATALOGO = [
   'Acidic Slime',
   'Lifelink',
   'Liliana, Heretical Healer // Liliana, Defiant Necromancer',
+  'Archangel Avacyn // Avacyn, the Purifier',
 ]
 
 const PNG_VAZIO = Buffer.from(
@@ -55,6 +89,9 @@ export async function simularScryfall(page: Page) {
     const exato = url.searchParams.get('exact')?.toLowerCase()
     if (url.pathname === '/cards/named' && (exato === 'midnight owl' || busca.includes('midnight owl'))) {
       return rota.fulfill({ json: CARTA_FALSA })
+    }
+    if (url.pathname === '/cards/named' && (exato?.includes('avacyn') || busca.includes('avacyn'))) {
+      return rota.fulfill({ json: CARTA_DUPLA_FALSA })
     }
     return rota.fulfill(NAO_ENCONTRADA)
   })

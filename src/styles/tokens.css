@@ -52,6 +52,8 @@
 }
 
 :root {
+  --dourado-logo: #edb967;
+  --fundo-logo: #1b101f;
   --fonte-titulo: "Cormorant Garamond", Georgia, "Times New Roman", serif;
   --fonte-texto: "Atkinson Hyperlegible Next", "Segoe UI", system-ui, sans-serif;
 

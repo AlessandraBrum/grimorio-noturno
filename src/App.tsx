@@ -20,6 +20,7 @@ import { Leitura } from './telas/Leitura'
 import { Sobre } from './telas/Sobre'
 import type { Card, Idioma } from './types/card'
 import { prepararImagem } from './utils/imagemContato'
+import { nomeDaCarta } from './utils/nomeDaCarta'
 
 const ESPERA_PARA_AQUECER_MS = 1500
 
@@ -48,7 +49,7 @@ export function App() {
   }, [])
 
   useEffect(() => {
-    const titulo = telaVisivel === 'carta' && carta ? carta.printedName ?? carta.name : t.abas[telaVisivel as keyof typeof t.abas]
+    const titulo = telaVisivel === 'carta' && carta ? nomeDaCarta(carta) : t.abas[telaVisivel as keyof typeof t.abas]
     document.title = telaVisivel === 'buscar' ? t.tituloPagina : `${titulo} · Grimório Noturno`
     if (primeiraTela.current) {
       primeiraTela.current = false
@@ -65,7 +66,7 @@ export function App() {
     if (telaVisivel !== 'carta' || !cartaAberta || cartaAberta.idioma === idioma) return
     let ativo = true
     buscarCarta(cartaAberta.carta.name, idioma).then((localizada) => {
-      if (ativo) setCartaAberta({ carta: localizada, idioma })
+      if (ativo) setCartaAberta({ carta: { ...localizada, faceInicial: cartaAberta.carta.faceInicial }, idioma })
     }).catch(() => {})
     return () => { ativo = false }
   }, [cartaAberta, preferencias.idioma, telaVisivel])
@@ -152,7 +153,7 @@ export function App() {
           {telaVisivel === 'buscar' && (
             <Buscar estado={estadoBusca} aoBuscar={abrirPorNome} aoAbrirRecente={abrirCarta} />
           )}
-          {telaVisivel === 'carta' && carta && <Carta key={carta.id + carta.lang} carta={carta} aoReportar={() => void reportar(`${c.carta} (${carta.printedName ?? carta.name})`, quadroDaCarta.current)} />}
+          {telaVisivel === 'carta' && carta && <Carta key={carta.id + carta.lang + (carta.faceInicial ?? '')} carta={carta} aoReportar={() => void reportar(`${c.carta} (${nomeDaCarta(carta)})`, quadroDaCarta.current)} />}
           {telaVisivel === 'glossario' && <Glossario />}
           {telaVisivel === 'leitura' && <Leitura />}
           {telaVisivel === 'ajuda' && <Ajuda />}

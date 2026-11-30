@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from 'react'
 import { Icone } from '../components/Icone'
 import { PlayerDeVoz } from '../components/PlayerDeVoz'
 import { FimDeSecao } from '../components/SetaTopo'
@@ -5,31 +6,68 @@ import { usePreferencias } from '../contexto/usePreferencias'
 import { termosDaCarta } from '../data/glossario'
 import { CONTATO } from '../i18n/contato'
 import { TEXTOS } from '../i18n/textos'
-import type { Card } from '../types/card'
-import { custoEmPalavras } from '../utils/custoDeMana'
+import type { Card, FaceDaCarta } from '../types/card'
+import { coresEmPalavras, custoEmPalavras } from '../utils/custoDeMana'
 
-export function Carta({ carta, aoReportar }: { carta: Card; aoReportar: () => void }) {
+interface Props {
+  carta: Card
+  aoReportar: () => void
+}
+
+function facesDa(carta: Card): FaceDaCarta[] {
+  return carta.faces?.length ? carta.faces : [carta]
+}
+
+export function Carta({ carta, aoReportar }: Props) {
   const { t, preferencias } = usePreferencias()
   const idioma = preferencias.idioma
+  const faces = facesDa(carta)
+  const variasFaces = faces.length > 1
+  const [indiceAtual, setIndiceAtual] = useState(Math.min(carta.faceInicial ?? 0, faces.length - 1))
+  const face = faces[indiceAtual]
+  const proxima = (indiceAtual + 1) % faces.length
+  const faceMostrada = useRef(indiceAtual)
+
+  useEffect(() => {
+    if (faceMostrada.current === indiceAtual) return
+    faceMostrada.current = indiceAtual
+    document.getElementById('titulo-tela')?.focus()
+  }, [indiceAtual])
   const emPortugues = carta.lang === 'pt'
-  const nome = carta.printedName ?? carta.name
-  const tipo = carta.printedTypeLine ?? carta.typeLine
   const textosDaCarta = TEXTOS[carta.lang].carta
-  const texto = (emPortugues ? carta.printedText : carta.oracleText) || textosDaCarta.semTexto
-  const custo = custoEmPalavras(carta.manaCost, idioma)
-  const temForca = carta.power !== undefined && carta.toughness !== undefined
-  const termos = termosDaCarta(carta.keywords)
-  const simbolos = carta.manaCost.match(/\{[^}]+\}/g)?.map((s) => s.slice(1, -1)) ?? []
   const langDaCarta = emPortugues ? 'pt-BR' : 'en'
-  const langDoNome = carta.printedName ? langDaCarta : 'en'
+
+  const nomeDe = (parte: FaceDaCarta) => parte.printedName ?? parte.name
+  const langDoNomeDe = (parte: FaceDaCarta) => (parte.printedName ? langDaCarta : 'en')
+  const tipoDe = (parte: FaceDaCarta) => parte.printedTypeLine ?? parte.typeLine
+  const textoDe = (parte: FaceDaCarta) => (emPortugues ? parte.printedText : parte.oracleText) || textosDaCarta.semTexto
+  const rotuloDe = (indice: number, textos = t.carta) =>
+    carta.duplaFace ? (indice === 0 ? textos.frente : textos.verso) : textos.parte(indice + 1)
+  const usaCustoDaFrente = (indice: number) => carta.duplaFace === true && indice > 0 && !faces[indice].manaCost && !!faces[0].manaCost
+  const temForca = (parte: FaceDaCarta) => parte.power !== undefined && parte.toughness !== undefined
+
+  const nome = nomeDe(face)
+  const tipo = tipoDe(face)
+  const texto = textoDe(face)
+  const custoDaFace = usaCustoDaFrente(indiceAtual) ? faces[0].manaCost : face.manaCost
+  const custo = (usaCustoDaFrente(indiceAtual) ? `${t.carta.custoDaFrente}: ` : '') + custoEmPalavras(custoDaFace, idioma)
+  const termos = termosDaCarta(carta.keywords)
+  const simbolos = custoDaFace.match(/\{[^}]+\}/g)?.map((s) => s.slice(1, -1)) ?? []
+  const imagem = face.imageUrl ?? carta.imageUrl
+
+  const lerFace = (parte: FaceDaCarta, indice: number) => [
+    variasFaces && !carta.duplaFace ? `${rotuloDe(indice, textosDaCarta)}: ${nomeDe(parte)}` : nomeDe(parte),
+    tipoDe(parte),
+    `${textosDaCarta.custo}: ${usaCustoDaFrente(indice) ? textosDaCarta.custoDaFrente : custoEmPalavras(parte.manaCost, carta.lang)}`,
+    textoDe(parte),
+    temForca(parte) ? textosDaCarta.forca(parte.power!, parte.toughness!) : '',
+  ]
 
   const textoParaLer = [
-    carta.adaptada ? textosDaCarta.adaptada : '',
-    nome,
-    tipo,
-    `${textosDaCarta.custo}: ${custoEmPalavras(carta.manaCost, carta.lang)}`,
-    texto,
-    temForca ? textosDaCarta.forca(carta.power!, carta.toughness!) : '',
+    carta.adaptada ? textosDaCarta.adaptadaFalada : '',
+    ...(carta.duplaFace ? lerFace(face, indiceAtual) : faces.flatMap(lerFace)),
+    carta.duplaFace ? textosDaCarta.viraFalado : variasFaces ? textosDaCarta.variasPartesFalada : '',
+    variasFaces && carta.cores ? `${textosDaCarta.cores}: ${coresEmPalavras(carta.cores, carta.lang)}` : '',
   ]
     .filter(Boolean)
     .join('. ')
@@ -43,7 +81,7 @@ export function Carta({ carta, aoReportar }: { carta: Card; aoReportar: () => vo
 
       <div className="carta">
         <div className="carta__cabeca">
-          <h1 id="titulo-tela" tabIndex={-1} className="carta__nome" lang={langDoNome}>
+          <h1 id="titulo-tela" tabIndex={-1} className="carta__nome" lang={langDoNomeDe(face)}>
             {nome}
           </h1>
           <p className="texto-apoio" lang={langDaCarta}>
@@ -52,7 +90,22 @@ export function Carta({ carta, aoReportar }: { carta: Card; aoReportar: () => vo
         </div>
 
         <figure className="carta__figura">
-          {carta.imageUrl && <img className="carta__imagem" src={carta.imageUrl} alt={t.carta.imagem(nome)} />}
+          {imagem && (
+            <div className="carta__moldura">
+              <img key={imagem} className="carta__imagem" src={imagem} alt={t.carta.imagem(nome)} />
+              {carta.duplaFace && (
+                <button
+                  type="button"
+                  className="carta__virar"
+                  aria-label={t.carta.virar(nomeDe(faces[proxima]))}
+                  title={t.carta.virar(nomeDe(faces[proxima]))}
+                  onClick={() => setIndiceAtual(proxima)}
+                >
+                  <Icone nome="transformar" tamanho={26} />
+                </button>
+              )}
+            </div>
+          )}
           <figcaption className="legenda">
             {t.carta.ilustracao}: {carta.artist} · ™ &amp; © Wizards of the Coast
           </figcaption>
@@ -78,7 +131,7 @@ export function Carta({ carta, aoReportar }: { carta: Card; aoReportar: () => vo
 
           <section className="ficha" aria-labelledby="titulo-versao-texto">
             <h2 id="titulo-versao-texto" className="ficha__titulo">
-              {t.carta.versaoTexto}
+              {variasFaces ? `${t.carta.versaoTexto}: ${rotuloDe(indiceAtual).toLowerCase()}` : t.carta.versaoTexto}
             </h2>
             <dl className="ficha__lista">
               <div className="ficha__linha">
@@ -106,7 +159,25 @@ export function Carta({ carta, aoReportar }: { carta: Card; aoReportar: () => vo
                 <dd className="ficha__valor" lang={langDaCarta}>
                   {texto}
                 </dd>
-                {termos.length > 0 && (
+              </div>
+              {temForca(face) && (
+                <div className="ficha__linha">
+                  <dt className="ficha__termo">{t.carta.forcaRotulo}</dt>
+                  <dd className="ficha__valor">
+                    <span aria-hidden="true">{face.power}/{face.toughness}</span>
+                    <span className="visualmente-oculto">{t.carta.forca(face.power!, face.toughness!)}</span>
+                  </dd>
+                </div>
+              )}
+              {variasFaces && carta.cores && (
+                <div className="ficha__linha">
+                  <dt className="ficha__termo">{t.carta.cores}</dt>
+                  <dd className="ficha__valor">{coresEmPalavras(carta.cores, idioma)}</dd>
+                </div>
+              )}
+              {termos.length > 0 && (
+                <div className="ficha__linha">
+                  <dt className="ficha__termo">{t.carta.termos}</dt>
                   <dd className="ficha__chips">
                     <ul className="lista-chips">
                       {termos.map((termo) => (
@@ -117,15 +188,6 @@ export function Carta({ carta, aoReportar }: { carta: Card; aoReportar: () => vo
                         </li>
                       ))}
                     </ul>
-                  </dd>
-                )}
-              </div>
-              {temForca && (
-                <div className="ficha__linha">
-                  <dt className="ficha__termo">{t.carta.forcaRotulo}</dt>
-                  <dd className="ficha__valor">
-                    <span aria-hidden="true">{carta.power}/{carta.toughness}</span>
-                    <span className="visualmente-oculto">{t.carta.forca(carta.power!, carta.toughness!)}</span>
                   </dd>
                 </div>
               )}
@@ -138,14 +200,37 @@ export function Carta({ carta, aoReportar }: { carta: Card; aoReportar: () => vo
             </dl>
           </section>
 
+            {variasFaces && (
+              <div className="faces">
+                <p className="faces__aviso">
+                  {carta.duplaFace ? t.carta.duplaFace : t.carta.variasPartes}
+                </p>
+                <div className="faces__botoes" role="group" aria-label={t.carta.faces}>
+                  {faces.map((parte, indice) => (
+                    <button
+                      key={parte.name}
+                      type="button"
+                      className="faces__botao"
+                      aria-pressed={indice === indiceAtual}
+                      onClick={() => setIndiceAtual(indice)}
+                    >
+                      <span className="faces__rotulo">{rotuloDe(indice)}</span>
+                      <span className="faces__nome" lang={langDoNomeDe(parte)}>{nomeDe(parte)}</span>
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
+
           <button type="button" className="botao-secundario" onClick={aoReportar}>{CONTATO[idioma].relatar}</button>
           <a href="#leitura">{t.carta.ajustarLeitura}</a>
-          <a href="#camera" className="botao-principal">
-            <Icone nome="camera" tamanho={20} />
-            {t.carta.escanearOutra}
+          <a href="#buscar" className="botao-principal">
+            <Icone nome="buscar" tamanho={20} />
+            {t.carta.outraBusca}
           </a>
         </div>
       </div>
+
       <FimDeSecao />
     </div>
   )

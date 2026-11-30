@@ -116,10 +116,19 @@ test.describe('Escanear com a câmera', () => {
     await page.locator('input[type="file"]').setInputFiles(FOTO_DA_CARTA)
     await expect(page.getByRole('heading', { level: 1, name: 'Midnight Owl' })).toBeVisible()
 
-    const escanearOutra = page.getByRole('link', { name: 'Escanear outra carta' })
-    await escanearOutra.focus()
-    await escanearOutra.press('Enter')
-    await expect(page.getByRole('heading', { level: 1, name: 'Escanear carta' })).toBeFocused()
+    const buscarOutra = page.getByRole('link', { name: 'Buscar outra carta' })
+    await buscarOutra.focus()
+    await buscarOutra.press('Enter')
+    await expect(page.getByRole('heading', { level: 1, name: 'Qual carta você quer entender?' })).toBeFocused()
+  })
+
+  test('o nome do verso de uma carta dupla face lido pela câmera abre o verso', async ({ page }) => {
+    await semCamera(page)
+    await simularLeitorDeTexto(page, 'Avacyn, the Purifier\nLegendary Creature — Angel\n')
+    await page.goto('/#camera')
+    await page.locator('input[type="file"]').setInputFiles(FOTO_DA_CARTA)
+    await expect(page.getByRole('heading', { level: 1, name: 'Avacyn, the Purifier' })).toBeVisible()
+    await expect(page.getByRole('button', { name: /Verso/ })).toHaveAttribute('aria-pressed', 'true')
   })
 
   test('recupera um nome com erro de OCR quando o tipo da carta bate', async ({ page }) => {

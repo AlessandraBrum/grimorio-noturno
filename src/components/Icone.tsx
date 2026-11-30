@@ -19,6 +19,7 @@ const CAMINHOS = {
   baixo: <path d="M6 9l6 6 6-6" />,
   cima: <><path d="M12 19V5" /><path d="M5 12l7-7 7 7" /></>,
   check: <path d="M5 12l5 5 9-10" />,
+  transformar: <><path d="M19.5 10A8 8 0 0 0 5.2 7.2" /><path d="M4.5 3.5v4h4" /><path d="M4.5 14a8 8 0 0 0 14.3 2.8" /><path d="M19.5 20.5v-4h-4" /></>,
 }
 
 const PREENCHIDOS = {
