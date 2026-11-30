@@ -43,22 +43,20 @@ export function Carta({ carta, aoReportar }: Props) {
   const textoDe = (parte: FaceDaCarta) => (emPortugues ? parte.printedText : parte.oracleText) || textosDaCarta.semTexto
   const rotuloDe = (indice: number, textos = t.carta) =>
     carta.duplaFace ? (indice === 0 ? textos.frente : textos.verso) : textos.parte(indice + 1)
-  const usaCustoDaFrente = (indice: number) => carta.duplaFace === true && indice > 0 && !faces[indice].manaCost && !!faces[0].manaCost
   const temForca = (parte: FaceDaCarta) => parte.power !== undefined && parte.toughness !== undefined
 
   const nome = nomeDe(face)
   const tipo = tipoDe(face)
   const texto = textoDe(face)
-  const custoDaFace = usaCustoDaFrente(indiceAtual) ? faces[0].manaCost : face.manaCost
-  const custo = (usaCustoDaFrente(indiceAtual) ? `${t.carta.custoDaFrente}: ` : '') + custoEmPalavras(custoDaFace, idioma)
+  const custo = custoEmPalavras(face.manaCost, idioma)
   const termos = termosDaCarta(carta.keywords)
-  const simbolos = custoDaFace.match(/\{[^}]+\}/g)?.map((s) => s.slice(1, -1)) ?? []
+  const simbolos = face.manaCost.match(/\{[^}]+\}/g)?.map((s) => s.slice(1, -1)) ?? []
   const imagem = face.imageUrl ?? carta.imageUrl
 
   const lerFace = (parte: FaceDaCarta, indice: number) => [
     variasFaces && !carta.duplaFace ? `${rotuloDe(indice, textosDaCarta)}: ${nomeDe(parte)}` : nomeDe(parte),
     tipoDe(parte),
-    `${textosDaCarta.custo}: ${usaCustoDaFrente(indice) ? textosDaCarta.custoDaFrente : custoEmPalavras(parte.manaCost, carta.lang)}`,
+    `${textosDaCarta.custo}: ${custoEmPalavras(parte.manaCost, carta.lang)}`,
     textoDe(parte),
     temForca(parte) ? textosDaCarta.forca(parte.power!, parte.toughness!) : '',
   ]

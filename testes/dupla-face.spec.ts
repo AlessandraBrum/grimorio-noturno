@@ -12,7 +12,7 @@ test.describe('Carta dupla face', () => {
     await expect(page.getByRole('heading', { level: 1, name: 'Avacyn, the Purifier' })).toBeVisible()
     await expect(page.getByText('Dupla face - Transforma')).toBeVisible()
     await expect(page.getByRole('button', { name: /Verso/ })).toHaveAttribute('aria-pressed', 'true')
-    await expect(page.getByText('O mesmo da frente: 3 genéricos e 2 brancos (5 no total)')).toBeVisible()
+    await expect(page.getByText('Sem custo de mana')).toBeVisible()
     await expect(page.getByText('branco e vermelho')).toBeVisible()
     await expect(page.getByRole('img', { name: 'Imagem da carta Avacyn, the Purifier' })).toHaveAttribute('src', /verso/)
     await expect(page).toHaveTitle(/Avacyn, the Purifier/)
