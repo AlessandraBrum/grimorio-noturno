@@ -1,5 +1,6 @@
 import type { RefObject } from 'react'
 import { usePreferencias } from '../contexto/usePreferencias'
+import { useNovidades } from '../hooks/useNovidades'
 import type { Tela } from '../navegacao'
 import { Icone } from './Icone'
 import { Navegacao } from './Navegacao'
@@ -13,6 +14,7 @@ interface Props {
 
 export function Cabecalho({ tela, ajustesAbertos, aoAbrirAjustes, botaoAjustesRef }: Props) {
   const { t } = usePreferencias()
+  const { temNova } = useNovidades()
   const telaInicial = tela === 'buscar'
   const voltar =
     tela === 'carta'
@@ -21,6 +23,8 @@ export function Cabecalho({ tela, ajustesAbertos, aoAbrirAjustes, botaoAjustesRe
         ? { href: '#buscar', rotulo: t.carta.voltar }
         : tela === 'sobre'
         ? { href: '#ajuda', rotulo: t.ajuda.voltarParaAjuda }
+        : tela === 'novidades'
+        ? { href: '#sobre', rotulo: t.novidades.voltarSobre }
         : null
   const tituloCelular = tela === 'carta' ? t.carta.titulo : t.abas[tela]
 
@@ -51,10 +55,13 @@ export function Cabecalho({ tela, ajustesAbertos, aoAbrirAjustes, botaoAjustesRe
           className="botao-icone"
           aria-expanded={ajustesAbertos}
           aria-controls="painel-ajustes"
-          aria-label={t.abrirAjustes}
+          aria-label={temNova ? t.abrirAjustesComNovidade : t.abrirAjustes}
           onClick={aoAbrirAjustes}
         >
-          <Icone nome="menu" />
+          <span className="botao-icone__marca">
+            <Icone nome="menu" />
+            {temNova && <span className="ponto-novidade" aria-hidden="true" />}
+          </span>
           <span className="botao-icone__rotulo" aria-hidden="true">
             {t.ajustes}
           </span>

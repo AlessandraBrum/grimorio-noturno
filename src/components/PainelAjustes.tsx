@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react'
 import { usePreferencias, type Tema } from '../contexto/usePreferencias'
+import { useNovidades } from '../hooks/useNovidades'
 import type { Idioma } from '../types/card'
 import { Icone } from './Icone'
 import { InstalarApp } from './InstalarApp'
@@ -9,6 +10,7 @@ import { Opcoes } from './Opcoes'
 export function PainelAjustes({ aoFechar }: { aoFechar: () => void }) {
   const { t, preferencias, mudar } = usePreferencias()
   const botaoFecharRef = useRef<HTMLButtonElement>(null)
+  const { temNova } = useNovidades()
 
   useEffect(() => {
     botaoFecharRef.current?.focus()
@@ -92,6 +94,12 @@ export function PainelAjustes({ aoFechar }: { aoFechar: () => void }) {
             <ul className="lista-links lista-links--botoes">
               <li><a className="botao-secundario" href="#leitura" onClick={aoFechar}>{t.leitura.titulo}</a></li>
               <li><a className="botao-secundario" href="#ajuda" onClick={aoFechar}>{t.ajuda.titulo}</a></li>
+              <li>
+                <a className="botao-secundario link-novidades" href="#novidades" onClick={aoFechar}>
+                  {t.abas.novidades}
+                  {temNova && <span className="selo-novidade">{t.novidades.novaNoMenu}</span>}
+                </a>
+              </li>
               <li><a className="botao-secundario" href="#sobre" onClick={aoFechar}>{t.abas.sobre}</a></li>
               <li><a className="botao-secundario" href="#contato" onClick={aoFechar}>{t.abas.contato}</a></li>
             </ul>

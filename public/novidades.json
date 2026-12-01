@@ -1,0 +1,46 @@
+[
+  {
+    "data": "2026-11-30",
+    "pt": {
+      "titulo": "Cartas dupla face",
+      "texto": "Dá para passar da frente para o verso da carta, e cada face mostra e lê o próprio custo de mana."
+    },
+    "en": {
+      "titulo": "Double-faced cards",
+      "texto": "You can switch between the front and back of the card, and each face shows and reads its own mana cost."
+    }
+  },
+  {
+    "data": "2026-11-30",
+    "pt": {
+      "titulo": "Botão Buscar outra carta",
+      "texto": "Depois de ler uma carta, um botão leva direto de volta para a busca."
+    },
+    "en": {
+      "titulo": "Search another card button",
+      "texto": "After reading a card, a button takes you straight back to the search."
+    }
+  },
+  {
+    "data": "2026-11-25",
+    "pt": {
+      "titulo": "Mais cartas em português",
+      "texto": "Cartas sem edição em português ganharam um texto adaptado, com os termos oficiais do jogo."
+    },
+    "en": {
+      "titulo": "More cards in Portuguese",
+      "texto": "Cards without a Portuguese edition now have an adapted text that uses the official game terms."
+    }
+  },
+  {
+    "data": "2026-11-25",
+    "pt": {
+      "titulo": "Velocidade da voz em botões",
+      "texto": "A velocidade da leitura muda com dois botões, e o app fala a velocidade escolhida."
+    },
+    "en": {
+      "titulo": "Voice speed buttons",
+      "texto": "Reading speed now changes with two buttons, and the app says the chosen speed out loud."
+    }
+  }
+]

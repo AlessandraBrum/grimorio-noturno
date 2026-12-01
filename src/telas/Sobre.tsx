@@ -36,6 +36,7 @@ export function Sobre() {
       <section className="cartao" aria-labelledby="sobre-app">
         <h2 id="sobre-app" className="titulo-secao">{s.oQueE}</h2>
         <p><NomeDoJogo texto={s.oQueETexto} /></p>
+        <a href="#novidades">{t.novidades.linkSobre}</a>
         <a href="#contato">{t.abas.contato}</a>
       </section>
 

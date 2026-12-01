@@ -3,6 +3,16 @@ const pt = {
   pularParaBusca: 'Pular para a busca',
   assinatura: 'por Luna Softwares',
   abrirAjustes: 'Abrir ajustes',
+  abrirAjustesComNovidade: 'Abrir ajustes. Há novidades no app',
+  novidades: {
+    titulo: 'Novidades',
+    apoio: 'O que mudou no Grimório Noturno, da melhoria mais nova para a mais antiga.',
+    carregando: 'Carregando as novidades…',
+    erro: 'Não deu para carregar as novidades agora. Confira sua internet e tente de novo.',
+    novaNoMenu: 'nova',
+    linkSobre: 'Ver as novidades do app',
+    voltarSobre: 'Voltar para Sobre',
+  },
   ajustes: 'Ajustes',
   fecharAjustes: 'Fechar ajustes',
   instalar: {
@@ -21,6 +31,7 @@ const pt = {
     sobre: 'Sobre',
     camera: 'Câmera',
     contato: 'Contato',
+    novidades: 'Novidades',
   },
   buscar: {
     titulo: 'Qual carta você quer entender?',
@@ -254,6 +265,16 @@ const en: Textos = {
   pularParaBusca: 'Skip to search',
   assinatura: 'by Luna Softwares',
   abrirAjustes: 'Open settings',
+  abrirAjustesComNovidade: "Open settings. There's something new in the app",
+  novidades: {
+    titulo: "What's new",
+    apoio: 'What changed in Grimório Noturno, from the newest improvement to the oldest.',
+    carregando: 'Loading what is new…',
+    erro: 'Could not load the updates right now. Check your connection and try again.',
+    novaNoMenu: 'new',
+    linkSobre: "See what's new in the app",
+    voltarSobre: 'Back to About',
+  },
   ajustes: 'Settings',
   fecharAjustes: 'Close settings',
   instalar: {
@@ -272,6 +293,7 @@ const en: Textos = {
     sobre: 'About',
     camera: 'Camera',
     contato: 'Contact',
+    novidades: "What's new",
   },
   buscar: {
     titulo: 'Which card do you want to understand?',

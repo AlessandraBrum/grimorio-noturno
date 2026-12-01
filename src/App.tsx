@@ -17,6 +17,7 @@ import { Camera } from './telas/Camera'
 import { Carta } from './telas/Carta'
 import { Glossario } from './telas/Glossario'
 import { Leitura } from './telas/Leitura'
+import { Novidades } from './telas/Novidades'
 import { Sobre } from './telas/Sobre'
 import type { Card, Idioma } from './types/card'
 import { prepararImagem } from './utils/imagemContato'
@@ -158,6 +159,7 @@ export function App() {
           {telaVisivel === 'leitura' && <Leitura />}
           {telaVisivel === 'ajuda' && <Ajuda />}
           {telaVisivel === 'sobre' && <Sobre />}
+          {telaVisivel === 'novidades' && <Novidades />}
           {telaVisivel === 'camera' && <Camera key={preferencias.idioma} aoAbrir={abrirCarta} aoDigitar={digitarDaCamera} aoReportar={(quadro) => void reportar(c.camera, quadro)} />}
           {telaVisivel === 'contato' && <Contato contexto={contextoContato} />}
         </main>
