@@ -30,7 +30,7 @@ export const PADRAO: Preferencias = {
   idioma: 'pt',
   tema: 'escuro',
   animacoes: true,
-  lerSozinho: false,
+  lerSozinho: true,
   ocrNuvem: false,
   tamanho: 'grande',
   espacamento: 'normal',

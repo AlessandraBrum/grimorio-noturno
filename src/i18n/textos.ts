@@ -148,7 +148,7 @@ const pt = {
     lerSozinho: 'Ler toda carta automaticamente',
     lerSozinhoLigado: 'Som ligado: cada carta aberta é lida em voz alta.',
     lerSozinhoDesligado: 'Mudo: nenhuma carta é lida sozinha. O botão de ler continua funcionando.',
-    avisoFone: 'Dica: use fone de ouvido ou deixe o aparelho no mudo e leia na tela, para o seu oponente não ouvir as cartas da sua mão. Para ouvir cada carta ao abri-la, ative “Ler toda carta automaticamente” no menu Ajustes.',
+    avisoFone: 'Dica: use fone de ouvido ou deixe o celular no mudo para que seu oponente não ouça suas cartas.',
   },
   leitura: {
     titulo: 'Modo de leitura',
@@ -410,7 +410,7 @@ const en: Textos = {
     lerSozinho: 'Read every card automatically',
     lerSozinhoLigado: 'Sound on: every card you open is read aloud.',
     lerSozinhoDesligado: 'Muted: no card is read automatically. The read button still works.',
-    avisoFone: 'Tip: use headphones, or mute your device and read on screen, so your opponent does not hear the cards in your hand. To hear each card when you open it, turn on “Read every card automatically” in Settings.',
+    avisoFone: 'Tip: use headphones or put your phone on mute so your opponent does not hear your cards.',
   },
   leitura: {
     titulo: 'Reading mode',
