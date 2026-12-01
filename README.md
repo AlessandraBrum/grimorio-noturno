@@ -4,7 +4,11 @@ Um app gratuito que ajuda a entender cartas de *Magic: The Gathering* na hora, n
 
 Você digita o nome da carta e o app mostra a imagem original, explica o custo de mana em palavras ("3 genéricos e 2 brancos") e lê tudo em voz alta. As palavras do jogo, como "Voar" e "Atropelar", têm explicações curtas no glossário.
 
-<img src="docs/preview-celular.webp" alt="Tela inicial do Grimório Noturno no celular" width="300">
+<p>
+  <img src="docs/preview-inicio-celular.webp" alt="Tela inicial do Grimório Noturno no celular" width="300">
+  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+  <img src="docs/preview-carta-celular.webp" alt="Ficha da carta Liliana, Curandeira Herege no Grimório Noturno, no celular" width="300">
+</p>
 
 Faz parte da [Luna Softwares](https://www.lunasoftwares.com).
 
