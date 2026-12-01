@@ -71,7 +71,7 @@ const pt = {
   },
   camera: {
     titulo: 'Escanear carta',
-    apoio: 'Mostre a carta para a câmera. Você pode apoiá-la na mesa. O scanner lê automaticamente e abre a ficha quando reconhece a carta.',
+    apoio: 'Mostre a carta para a câmera. A leitura é automática.',
     video: 'Imagem da câmera traseira',
     foto: 'Escolher uma foto',
     digitar: 'Digitar o nome',
@@ -333,7 +333,7 @@ const en: Textos = {
   },
   camera: {
     titulo: 'Scan a card',
-    apoio: 'Show the card to the camera. You can rest it on a table. The scanner reads automatically and opens the card when it recognizes it.',
+    apoio: 'Show the card to the camera. It reads automatically.',
     video: 'Rear camera image',
     foto: 'Choose a photo',
     digitar: 'Type the name',
