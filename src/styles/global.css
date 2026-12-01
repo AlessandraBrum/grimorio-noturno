@@ -772,6 +772,10 @@ body::before {
   cursor: pointer;
 }
 
+.tela--camera {
+  gap: var(--espaco-4);
+}
+
 .camera {
   display: flex;
   flex-direction: column;
@@ -779,25 +783,40 @@ body::before {
 }
 
 .camera__status {
+  position: absolute;
+  inset-inline: var(--espaco-2);
+  bottom: var(--espaco-2);
+  z-index: 1;
   display: flex;
-  align-items: flex-start;
-  gap: var(--espaco-3);
-  padding: var(--espaco-3) var(--espaco-4);
+  align-items: center;
+  gap: var(--espaco-2);
+  height: calc(3 * 1.35em + 2 * var(--espaco-2));
+  padding: var(--espaco-2) var(--espaco-3);
   border: 1px solid var(--rosa);
   border-radius: var(--raio-sm);
   background: var(--veu);
   color: var(--tinta);
+  font-size: 0.9375rem;
+  line-height: 1.35;
 }
 
 .camera__status p {
   margin: 0;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  overflow: hidden;
+}
+
+.camera__status--erro {
+  border-width: 2px;
 }
 
 .camera__indicador {
   flex: none;
   width: 0.75em;
   height: 0.75em;
-  margin-top: 0.4em;
   border-radius: 50%;
   background: var(--rosa);
   box-shadow: var(--brilho-hover);
@@ -809,6 +828,7 @@ body::before {
   max-width: 480px;
   margin-inline: auto;
   aspect-ratio: 3 / 4;
+  max-height: max(320px, calc(100dvh - 370px));
   overflow: hidden;
   border: 1px solid var(--borda);
   border-radius: var(--raio-lg);
@@ -835,10 +855,11 @@ body::before {
 .camera__mira {
   position: absolute;
   top: 50%;
-  left: 10%;
-  width: 80%;
+  left: 50%;
+  height: 84%;
+  max-width: 80%;
   aspect-ratio: 63 / 88;
-  transform: translateY(-50%);
+  transform: translate(-50%, -50%);
   border: 2px dashed rgba(232, 180, 126, 0.7);
   border-radius: 14px;
   pointer-events: none;

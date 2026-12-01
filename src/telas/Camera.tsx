@@ -296,7 +296,7 @@ export function Camera({ aoAbrir, aoDigitar, aoReportar }: {
   const comAviso = estado === 'erro' || estado === 'sem-camera'
 
   return (
-    <div className="tela">
+    <div className="tela tela--camera">
       <div className="tela__topo">
         <h1 id="titulo-tela" tabIndex={-1} className="titulo-tela">
           {t.camera.titulo}
@@ -305,19 +305,19 @@ export function Camera({ aoAbrir, aoDigitar, aoReportar }: {
       </div>
 
       <section className="camera" aria-label={t.camera.titulo}>
-        <div className={comAviso ? 'aviso erro' : 'camera__status'} role="status">
-          {indicadorAtivo && <span className="camera__indicador" aria-hidden="true" />}
-          <div>
-            {estado === 'procurando' && lendoQuadros && !buscandoPorVoz && (
-              <strong>{t.camera.leituraAtiva}</strong>
-            )}
-            <p>{buscandoPorVoz ? t.camera.pausadaPorVoz : mensagem}</p>
-          </div>
-        </div>
         <div className={temCamera ? 'camera__moldura' : 'camera__moldura camera__moldura--vazia'}>
           <video ref={videoRef} className="camera__video" autoPlay playsInline muted aria-label={t.camera.video} hidden={!temCamera} />
           {temCamera && <div className="camera__mira" aria-hidden="true" />}
           {!temCamera && <Icone nome="camera" tamanho={48} className="camera__icone" />}
+          <div className={comAviso ? 'camera__status camera__status--erro' : 'camera__status'} role="status">
+            {indicadorAtivo && <span className="camera__indicador" aria-hidden="true" />}
+            <p>
+              {estado === 'procurando' && lendoQuadros && !buscandoPorVoz && (
+                <span className="visualmente-oculto">{t.camera.leituraAtiva}. </span>
+              )}
+              {buscandoPorVoz ? t.camera.pausadaPorVoz : mensagem}
+            </p>
+          </div>
         </div>
 
         <div className="camera__acoes">
