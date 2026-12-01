@@ -63,10 +63,8 @@ export function Sobre() {
             <li key={item}>{item}</li>
           ))}
         </ul>
+        <p>{s.privacidadeAtualizada}</p>
         <LinkExterno href="https://scryfall.com/docs/privacy" texto={s.politicaScryfall} aviso={s.novaAba} />
-        <p>
-          <LinkExterno href="https://docs.cloud.google.com/vision/docs/data-usage" texto={s.dadosCloudVision} aviso={s.novaAba} />
-        </p>
         <p>
           {s.contato}: <span className="quebra-livre">{EMAIL_DE_CONTATO}</span>
         </p>

@@ -1,10 +1,12 @@
 # Grimório Noturno
 
-Um app gratuito que ajuda a entender cartas de Magic: The Gathering na hora, na mesa de jogo.
+Um app gratuito que ajuda a entender cartas de *Magic: The Gathering* na hora, na mesa de jogo.
 
 Você digita o nome da carta e o app mostra a imagem original, explica o custo de mana em palavras ("3 genéricos e 2 brancos") e lê tudo em voz alta. As palavras do jogo, como "Voar" e "Atropelar", têm explicações curtas no glossário.
 
-Faz parte do Luna Softwares.
+<img src="docs/preview-celular.webp" alt="Tela inicial do Grimório Noturno no celular" width="300">
+
+Faz parte da [Luna Softwares](https://www.lunasoftwares.com).
 
 ## Para quem é
 
@@ -28,6 +30,8 @@ Faz parte do Luna Softwares.
 ## Privacidade
 
 O app não pede cadastro e não usa anúncios nem rastreio. Suas preferências e as últimas cartas abertas ficam guardadas só no seu aparelho.
+
+A câmera lê a carta no próprio aparelho, e a imagem não é enviada a nenhum servidor. Ela só sai do aparelho se você usar **Reportar erro** e enviar o formulário de contato. A busca por voz usa o reconhecimento de fala do navegador; no Chrome, o áudio é processado pelo Google.
 
 
 
@@ -59,10 +63,10 @@ O app não pede cadastro e não usa anúncios nem rastreio. Suas preferências e
 O Scryfall é um site público com os dados de todas as cartas de Magic. O app pede as informações direto à API dele, sem chave de acesso e sem servidor próprio no meio:
 
 - Enquanto a pessoa digita, o app pede sugestões de nomes (`/cards/autocomplete`) e mostra até oito.
-- Quando ela escolhe, procura primeiro a versão da carta em português (`/cards/search` com o nome entre aspas e `lang:pt`). Se a carta não tiver texto em português, busca a mesma carta em inglês e avisa na ficha.
-- Quando o nome vem da câmera ou da voz, aceita pequenos erros de digitação (`/cards/named?fuzzy=`) e, se preciso, procura pelas palavras lidas (`/cards/search` com `lang:` e os termos). Depois compara o que foi lido com os nomes encontrados e só aceita quando a semelhança é alta. Se dois nomes ficarem parecidos, pede confirmação antes de abrir.
+- Quando ela escolhe, procura primeiro a versão da carta em português (`/cards/search` com o nome entre aspas e `lang:pt`). Se a carta nunca saiu em português, usa um texto adaptado que vem dentro do app e avisa na ficha que é uma adaptação. Se nem isso existir, mostra a carta em inglês.
+- Quando o nome vem da câmera ou da voz, aceita pequenos erros de digitação (`/cards/named?fuzzy=`) e, se preciso, procura pelas palavras lidas (`/cards/search` com `lang:` e os termos). Depois compara o que foi lido com os nomes encontrados e só aceita quando a semelhança é alta. Na busca por voz, se dois nomes ficarem parecidos, pede confirmação antes de abrir.
 - O catálogo com todos os nomes de cartas (`/catalog/card-names`) é baixado uma vez, fica guardado por 14 dias no aparelho e é usado para comparar o que o leitor da câmera entendeu. Se o download falhar, o app usa a lista que vem dentro dele. Os nomes em português vêm de um arquivo próprio.
-- As cartas já abertas e as buscas recentes ficam guardadas no aparelho, então voltar a uma carta vista antes não gasta internet.
+- As últimas dez cartas abertas ficam guardadas no aparelho, então reabrir uma delas não precisa consultar o Scryfall de novo. A imagem da carta ainda vem da internet.
 
 Para respeitar as regras do Scryfall, o app espera pelo menos 100 ms entre um pedido e outro, desiste de um pedido que passe de 3,5 s, tenta de novo uma vez e avisa quando está sem internet. As imagens aparecem na versão original, sem cortar nem mudar cores, com o nome do artista.
 
@@ -76,9 +80,9 @@ A leitura do nome usa o Tesseract.js, que roda dentro do aparelho. Ele é prepar
 
 O texto lido é comparado com o catálogo de nomes de cartas, tolerando letras trocadas, nomes cortados e pedaços do nome. Um nome só é aceito junto com o custo de mana: o app conta os símbolos no canto do nome e confere com a quantidade da carta. Quando a contagem fica duvidosa, só aceita nomes lidos quase sem erro. Se ainda houver nomes parecidos, desempata pela linha de tipo (criatura, feitiço, mágica instantânea, terreno...) e, em criaturas, pelo poder e pela resistência. Depois compara com a base de tipos e custos. A arte não entra na decisão, porque muda entre edições, cartas foil e artes personalizadas.
 
-Quando a leitura não fecha, o app dá uma dica: aproximar a carta ou endireitar, com vibração e um aviso sonoro curto. Se continuar em dúvida, mostra até três candidatos e pede confirmação antes de abrir a ficha.
+Quando a leitura não fecha, o app dá uma dica: aproximar a carta ou endireitar, com vibração, e continua tentando sozinho.
 
-O reconhecimento acontece no aparelho, e o app envia ao Scryfall apenas os nomes candidatos. O recorte da imagem não sai do aparelho.
+O reconhecimento acontece no aparelho, e o app envia ao Scryfall apenas o texto lido. A imagem fica no aparelho.
 
 ## O que estou aprendendo
 
@@ -106,4 +110,4 @@ incluem uma captura quando houver. A captura só é transmitida ao enviar.
 
 ## Aviso
 
-Este é um projeto independente sem qualquer vínculo, endosso ou afiliação com a Wizards of the Coast LLC ou Hasbro. Magic: The Gathering, seus respectivos logotipos, símbolos de mana e designs de cartas são propriedades registradas da Wizards of the Coast LLC. API do Scryfall.
+Este é um projeto independente sem qualquer vínculo, endosso ou afiliação com a Wizards of the Coast LLC ou Hasbro. *Magic: The Gathering*, seus respectivos logotipos, símbolos de mana e designs de cartas são propriedades registradas da Wizards of the Coast LLC. API do Scryfall.

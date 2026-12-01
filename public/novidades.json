@@ -1,5 +1,16 @@
 [
   {
+    "data": "2026-12-01",
+    "pt": {
+      "titulo": "Privacidade atualizada",
+      "texto": "O texto de privacidade foi atualizado para descrever com exatidão como a câmera, a voz e o contato tratam seus dados."
+    },
+    "en": {
+      "titulo": "Privacy updated",
+      "texto": "The privacy text was updated to describe exactly how the camera, voice and contact form handle your data."
+    }
+  },
+  {
     "data": "2026-11-30",
     "pt": {
       "titulo": "Cartas dupla face",
