@@ -1026,10 +1026,10 @@ export const GLOSSARIO: Termo[] = [
     original: 'Land',
     nome: { pt: 'Terreno', en: 'Land' },
     definicao: {
-      pt: 'Tipo de card que serve para gerar mana, a energia usada para pagar o custo dos outros cards. Não é conjurado: você joga um terreno por turno, no seu turno, sem pagar nada. Para gerar mana, em geral, você vira o terreno. Os básicos são Planície (branco), Ilha (azul), Pântano (preto), Montanha (vermelho) e Floresta (verde).',
-      en: 'A card type that makes mana, the resource used to pay for other cards. It isn’t cast: you play one land per turn, on your turn, for free. To make mana you usually tap it. The basics are Plains (white), Island (blue), Swamp (black), Mountain (red) and Forest (green).',
+      pt: 'Tipo de card que serve para gerar mana, a energia usada para pagar o custo dos outros cards. Não é conjurado: você joga um terreno por turno, no seu turno, sem pagar nada. Para gerar mana, em geral, você vira o terreno. Os básicos são Planície (branco), Ilha (azul), Pântano (preto), Montanha (vermelho) e Floresta (verde). Existe também o Ermo, um terreno básico que gera mana incolor, que não é de nenhuma das cinco cores.',
+      en: 'A card type that makes mana, the resource used to pay for other cards. It isn’t cast: you play one land per turn, on your turn, for free. To make mana you usually tap it. The basics are Plains (white), Island (blue), Swamp (black), Mountain (red) and Forest (green). There is also Wastes, a basic land that makes colorless mana, which isn’t any of the five colors.',
     },
-    tags: ['mana', 'tipo', 'type', 'básico', 'basic', 'planície', 'plains', 'ilha', 'island', 'pântano', 'swamp', 'montanha', 'mountain', 'floresta', 'forest', 'virar', 'tap'],
+    tags: ['mana', 'tipo', 'type', 'básico', 'basic', 'planície', 'plains', 'ilha', 'island', 'pântano', 'swamp', 'montanha', 'mountain', 'floresta', 'forest', 'ermo', 'wastes', 'incolor', 'colorless', 'virar', 'tap'],
   },
   {
     id: 'artifact',
