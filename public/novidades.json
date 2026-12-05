@@ -1,5 +1,16 @@
 [
   {
+    "data": "2026-12-05",
+    "pt": {
+      "titulo": "Glossário maior, com abas",
+      "texto": "O glossário ganhou 68 palavras, abas por assunto (tipos de card, regras do jogo e palavras-chave) e uma busca que junta tudo o que é relacionado: procurar “floresta” mostra primeiro o que tem floresta no nome e sugere o resto."
+    },
+    "en": {
+      "titulo": "Bigger glossary with tabs",
+      "texto": "The glossary gained 68 words, tabs by topic (card types, game rules and keywords) and a search that groups related words: searching “forest” shows what has forest in its name first and suggests the rest."
+    }
+  },
+  {
     "data": "2026-12-01",
     "pt": {
       "titulo": "Privacidade atualizada",

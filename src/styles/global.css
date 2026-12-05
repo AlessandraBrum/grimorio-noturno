@@ -2169,3 +2169,48 @@ body::before {
   font-size: 0.875rem;
   font-weight: 700;
 }
+
+.termo__variacoes {
+  margin: var(--espaco-2) 0 0;
+}
+
+.termo__variacoes-titulo {
+  margin: 0;
+  font-weight: 700;
+}
+
+.termo__variacoes ul {
+  margin: 0;
+  padding-inline-start: 1.25rem;
+}
+
+.termo__adaptacao {
+  margin: 0;
+  font-style: italic;
+}
+
+.termo__familia {
+  margin: var(--espaco-2) 0 0;
+  font-weight: 700;
+}
+
+.glossario__sugestoes {
+  margin-top: var(--espaco-5);
+}
+
+.glossario__sugestoes-titulo {
+  margin: 0 0 var(--espaco-3);
+  font-size: 1.25rem;
+}
+
+.glossario__sugestoes .chip {
+  background: transparent;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.glossario__abas {
+  margin-top: var(--espaco-4);
+  grid-template-columns: repeat(2, 1fr);
+}
