@@ -27,6 +27,16 @@ export function Leitura() {
         </p>
       </div>
 
+      <div className="cartao">
+        <Interruptor
+          rotulo={t.player.lerSozinho}
+          ligado={preferencias.lerSozinho}
+          textoLigado={t.player.lerSozinhoLigado}
+          textoDesligado={t.player.lerSozinhoDesligado}
+          aoMudar={(ligado) => mudar('lerSozinho', ligado)}
+        />
+      </div>
+
       <Opcoes<Tamanho>
         legenda={l.tamanho}
         nome="tamanho"
