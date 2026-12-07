@@ -1,5 +1,6 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
+import { Analytics } from '@vercel/analytics/react'
 import '@fontsource/atkinson-hyperlegible-next/400.css'
 import '@fontsource/atkinson-hyperlegible-next/600.css'
 import '@fontsource/atkinson-hyperlegible-next/800.css'
@@ -14,6 +15,7 @@ createRoot(document.getElementById('root')!).render(
     <PreferenciasProvider>
       <App />
     </PreferenciasProvider>
+    <Analytics />
   </StrictMode>,
 )
 

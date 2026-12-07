@@ -35,7 +35,7 @@ Faz parte da [Luna Softwares](https://www.lunasoftwares.com).
 
 ## Privacidade
 
-O app não pede cadastro e não usa anúncios nem rastreio. Suas preferências e as últimas cartas abertas ficam guardadas só no seu aparelho.
+O app não pede cadastro e não usa anúncios nem cookies. Para contar quantas pessoas usam o app, ele usa o Vercel Web Analytics, que conta visitas sem cookies e sem identificar ninguém. Suas preferências e as últimas cartas abertas ficam guardadas só no seu aparelho.
 
 A câmera lê a carta no próprio aparelho, e a imagem não é enviada a nenhum servidor. Ela só sai do aparelho se você usar **Reportar erro** e enviar o formulário de contato. A busca por voz usa o reconhecimento de fala do navegador; no Chrome, o áudio é processado pelo Google.
 
