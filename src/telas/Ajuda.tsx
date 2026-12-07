@@ -1,4 +1,4 @@
-import { useRef } from 'react'
+import { useRef, type SyntheticEvent } from 'react'
 import { CartaoAutora } from '../components/CartaoAutora'
 import { Icone } from '../components/Icone'
 import { FimDeSecao } from '../components/SetaTopo'
@@ -8,6 +8,14 @@ export function Ajuda() {
   const { t, preferencias } = usePreferencias()
   const instalarRef = useRef<HTMLDetailsElement>(null)
   const tutorial = t.ajuda.tutorial
+
+  function fecharOsOutros(evento: SyntheticEvent<HTMLDetailsElement>) {
+    const aberto = evento.currentTarget
+    if (!aberto.open) return
+    document.querySelectorAll<HTMLDetailsElement>('.tela details[open]').forEach((outro) => {
+      if (outro !== aberto) outro.open = false
+    })
+  }
 
   function irParaInstalar() {
     const topico = instalarRef.current
@@ -35,7 +43,8 @@ export function Ajuda() {
           {tutorial.topicos.map((topico) => (
             <details
               key={topico.id}
-              name="topicos-do-tutorial"
+              name="topicos-da-ajuda"
+              onToggle={fecharOsOutros}
               ref={topico.id === 'instalar' ? instalarRef : undefined}
             >
               <summary>
@@ -72,7 +81,7 @@ export function Ajuda() {
 
       <div className="sanfona">
         {t.ajuda.itens.map(([titulo, texto], indice) => (
-          <details name="topicos-da-ajuda" key={titulo} open={indice === 0}>
+          <details name="topicos-da-ajuda" key={titulo} open={indice === 0} onToggle={fecharOsOutros}>
             <summary>
               <h2 className="titulo-secao">{titulo}</h2>
               <Icone nome="baixo" tamanho={20} className="sanfona__seta" />
@@ -80,7 +89,7 @@ export function Ajuda() {
             <p className="sanfona__conteudo">{texto}</p>
           </details>
         ))}
-        <details name="topicos-da-ajuda">
+        <details name="topicos-da-ajuda" onToggle={fecharOsOutros}>
           <summary>
             <h2 className="titulo-secao">{t.ajuda.atualizacoes.titulo}</h2>
             <Icone nome="baixo" tamanho={20} className="sanfona__seta" />
