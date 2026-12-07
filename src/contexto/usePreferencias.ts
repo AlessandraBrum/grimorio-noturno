@@ -16,6 +16,7 @@ export interface Preferencias {
   espacamento: Espacamento
   contraste: Contraste
   velocidade: number
+  versao: number
 }
 
 export const TAMANHOS_EM_REM: Record<Tamanho, string> = {
@@ -34,6 +35,7 @@ export const PADRAO: Preferencias = {
   espacamento: 'normal',
   contraste: 'padrao',
   velocidade: 1,
+  versao: 2,
 }
 
 export interface ValorDoContexto {

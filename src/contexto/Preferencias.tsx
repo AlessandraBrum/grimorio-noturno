@@ -9,7 +9,10 @@ function temaDoSistema(): 'escuro' | 'claro' {
 }
 
 export function PreferenciasProvider({ children }: { children: ReactNode }) {
-  const [preferencias, setPreferencias] = useState<Preferencias>(() => ler('preferencias', PADRAO))
+  const [preferencias, setPreferencias] = useState<Preferencias>(() => {
+    const salvas = ler('preferencias', { ...PADRAO, versao: 1 })
+    return salvas.versao < PADRAO.versao ? { ...salvas, lerSozinho: true, versao: PADRAO.versao } : salvas
+  })
   const [recentes, setRecentes] = useState<Card[]>(() => lerLista<Card>('recentes'))
 
   useEffect(() => {
