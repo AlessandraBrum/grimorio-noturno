@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react'
+import { LinkExterno } from '../components/CartaoAutora'
 import { Icone } from '../components/Icone'
 import { PlayerDeVoz } from '../components/PlayerDeVoz'
+import { useLeitura } from '../hooks/useLeitura'
 import { FimDeSecao } from '../components/SetaTopo'
 import { usePreferencias } from '../contexto/usePreferencias'
 import { GLOSSARIO, type Categoria, type Termo, type Variacao } from '../data/glossario'
@@ -33,6 +35,7 @@ export function Glossario() {
   const [filtroParado, setFiltroParado] = useState('')
   const [escolhido, setEscolhido] = useState<string | null>(null)
   const [pedido, setPedido] = useState(0)
+  const leitura = useLeitura()
 
   useEffect(() => {
     const espera = window.setTimeout(() => setFiltroParado(filtro), 800)
@@ -86,7 +89,6 @@ export function Glossario() {
   function textoDoCartao({ termo, variacao }: Cartao) {
     const item = variacao ?? termo
     const partes = [`${item.nome[idioma]}.`]
-    if (idioma === 'pt' && item.original !== item.nome.pt) partes.push(t.glossario.nomeEmIngles(item.original))
     if (idioma === 'pt' && termo.adaptacao) partes.push(t.glossario.adaptacao(termo.adaptacao))
     partes.push(termo.definicao[idioma])
     if (variacao?.detalhe) partes.push(variacao.detalhe[idioma])
@@ -99,11 +101,20 @@ export function Glossario() {
   }
 
   function ouvir(chave: string) {
+    if (chave === escolhido && leitura.estado === 'lendo') return leitura.pausar()
+    if (chave === escolhido && leitura.estado === 'pausado') return leitura.continuar()
     setEscolhido(chave)
     setPedido((anterior) => anterior + 1)
   }
 
   const nada = principais.length === 0 && listaSugestoes.length === 0
+
+  function rotuloDoBotao(chave: string, nome: string) {
+    if (chave !== escolhido) return t.glossario.ouvir(nome)
+    if (leitura.estado === 'lendo') return t.glossario.pausarTermo(nome)
+    if (leitura.estado === 'pausado') return t.glossario.continuarTermo(nome)
+    return t.glossario.ouvir(nome)
+  }
 
   const cartaoEscolhido = principais.find((cartao) => cartao.chave === escolhido)
   const esperandoDigitar = filtro !== filtroParado
@@ -122,7 +133,7 @@ export function Glossario() {
           {t.glossario.titulo}
         </h1>
         <p className="texto-apoio">{t.glossario.apoio}</p>
-        <a href="https://magic.wizards.com/en/rules">{t.glossario.regrasOficiais}</a>
+        <LinkExterno href="https://magic.wizards.com/en/rules" texto={t.glossario.regrasOficiais} aviso={t.sobre.novaAba} />
       </div>
 
       <div className="campo">
@@ -162,7 +173,7 @@ export function Glossario() {
                 <span className="termo__nome">
                   {(variacao ?? termo).nome[idioma]}{' '}
                   {idioma === 'pt' && (variacao ?? termo).original !== (variacao ?? termo).nome.pt && (
-                    <span lang="en" className="termo__original">
+                    <span lang="en" className="termo__original" aria-hidden="true">
                       {(variacao ?? termo).original}
                     </span>
                   )}
@@ -170,11 +181,11 @@ export function Glossario() {
                 <button
                   type="button"
                   className="botao-redondo termo__ouvir"
-                  aria-label={t.glossario.ouvir((variacao ?? termo).nome[idioma])}
-                  title={t.glossario.ouvir((variacao ?? termo).nome[idioma])}
+                  aria-label={rotuloDoBotao(chave, (variacao ?? termo).nome[idioma])}
+                  title={rotuloDoBotao(chave, (variacao ?? termo).nome[idioma])}
                   onClick={() => ouvir(chave)}
                 >
-                  <Icone nome="tocar" tamanho={20} />
+                  <Icone nome={chave === escolhido && leitura.estado === 'lendo' ? 'pausar' : 'tocar'} tamanho={20} />
                 </button>
               </dt>
               {idioma === 'pt' && termo.adaptacao && (
@@ -191,7 +202,7 @@ export function Glossario() {
                       <li key={item.original}>
                         {item.nome[idioma]}{' '}
                         {idioma === 'pt' && item.original !== item.nome.pt && (
-                          <span lang="en" className="termo__original">
+                          <span lang="en" className="termo__original" aria-hidden="true">
                             {item.original}
                           </span>
                         )}
@@ -223,7 +234,7 @@ export function Glossario() {
         </section>
       )}
       <div className="carta__player glossario__player">
-        <PlayerDeVoz texto={textoParaLer} idiomaDaFala={idioma === 'pt' ? 'pt-BR' : 'en'} pedido={pedido} />
+        <PlayerDeVoz texto={textoParaLer} idiomaDaFala={idioma === 'pt' ? 'pt-BR' : 'en'} pedido={pedido} leituraExterna={leitura} />
       </div>
       <FimDeSecao />
     </div>

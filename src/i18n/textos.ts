@@ -174,7 +174,8 @@ const pt = {
     abas: { todas: 'Todas', tipos: 'Tipos de card', regras: 'Regras do jogo', palavras: 'Palavras-chave' },
     buscandoEmTodas: 'Buscando em todas as abas.',
     ouvir: (nome: string) => `Ouvir ${nome}`,
-    nomeEmIngles: (nome: string) => `Em inglês: ${nome}.`,
+    pausarTermo: (nome: string) => `Pausar ${nome}`,
+    continuarTermo: (nome: string) => `Continuar ${nome}`,
     adaptacao: (nome: string) => `Sem nome oficial em português. Adaptação: ${nome}.`,
   },
   ajuda: {
@@ -444,7 +445,8 @@ const en: Textos = {
     abas: { todas: 'All', tipos: 'Card types', regras: 'Game rules', palavras: 'Keywords' },
     buscandoEmTodas: 'Searching all tabs.',
     ouvir: (nome: string) => `Listen to ${nome}`,
-    nomeEmIngles: (nome: string) => `In English: ${nome}.`,
+    pausarTermo: (nome: string) => `Pause ${nome}`,
+    continuarTermo: (nome: string) => `Resume ${nome}`,
     adaptacao: (nome: string) => `No official Portuguese name. Adaptation: ${nome}.`,
   },
   ajuda: {

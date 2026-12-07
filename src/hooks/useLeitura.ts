@@ -136,3 +136,5 @@ export function useLeitura() {
 
   return { disponivel, estado, velocidade, setVelocidade, ler, pausar, continuar, parar }
 }
+
+export type Leitura = ReturnType<typeof useLeitura>

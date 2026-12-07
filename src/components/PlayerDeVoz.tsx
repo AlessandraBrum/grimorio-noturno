@@ -1,13 +1,24 @@
 import { useEffect, useRef, useState } from 'react'
 import { usePreferencias } from '../contexto/usePreferencias'
-import { useLeitura } from '../hooks/useLeitura'
+import { useLeitura, type Leitura } from '../hooks/useLeitura'
 import { Icone } from './Icone'
 
 const VELOCIDADES = [0.5, 1, 1.5, 2, 3, 5, 10]
 
-export function PlayerDeVoz({ texto, idiomaDaFala, pedido = 0 }: { texto: string; idiomaDaFala: string; pedido?: number }) {
+export function PlayerDeVoz({
+  texto,
+  idiomaDaFala,
+  pedido = 0,
+  leituraExterna,
+}: {
+  texto: string
+  idiomaDaFala: string
+  pedido?: number
+  leituraExterna?: Leitura
+}) {
   const { t, preferencias, mudar } = usePreferencias()
-  const leitura = useLeitura()
+  const leituraPropria = useLeitura()
+  const leitura = leituraExterna ?? leituraPropria
   const [velocidadeAnunciada, setVelocidadeAnunciada] = useState('')
 
   function lerAgora() {
