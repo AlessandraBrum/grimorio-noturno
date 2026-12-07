@@ -1,4 +1,6 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
+import { Icone } from '../components/Icone'
+import { PlayerDeVoz } from '../components/PlayerDeVoz'
 import { FimDeSecao } from '../components/SetaTopo'
 import { usePreferencias } from '../contexto/usePreferencias'
 import { GLOSSARIO, type Categoria, type Termo, type Variacao } from '../data/glossario'
@@ -28,6 +30,24 @@ export function Glossario() {
   const idioma = preferencias.idioma
   const [filtro, setFiltro] = useState('')
   const [aba, setAba] = useState<Categoria | 'todas'>('todas')
+  const [filtroParado, setFiltroParado] = useState('')
+  const [escolhido, setEscolhido] = useState<string | null>(null)
+  const [pedido, setPedido] = useState(0)
+
+  useEffect(() => {
+    const espera = window.setTimeout(() => setFiltroParado(filtro), 800)
+    return () => window.clearTimeout(espera)
+  }, [filtro])
+
+  function buscar(texto: string) {
+    setFiltro(texto)
+    setEscolhido(null)
+  }
+
+  function mudarAba(id: Categoria | 'todas') {
+    setAba(id)
+    setEscolhido(null)
+  }
 
   const procurado = normalizarBusca(filtro.trim())
   const principais: Cartao[] = []
@@ -62,7 +82,38 @@ export function Glossario() {
   const nomeDoCartao = (cartao: Cartao) => (cartao.variacao ?? cartao.termo).nome[idioma]
   principais.sort((a, b) => nomeDoCartao(a).localeCompare(nomeDoCartao(b), idioma))
   const listaSugestoes = [...new Set(sugestoes)]
+
+  function textoDoCartao({ termo, variacao }: Cartao) {
+    const item = variacao ?? termo
+    const partes = [`${item.nome[idioma]}.`]
+    if (idioma === 'pt' && item.original !== item.nome.pt) partes.push(t.glossario.nomeEmIngles(item.original))
+    if (idioma === 'pt' && termo.adaptacao) partes.push(t.glossario.adaptacao(termo.adaptacao))
+    partes.push(termo.definicao[idioma])
+    if (variacao?.detalhe) partes.push(variacao.detalhe[idioma])
+    if (variacao) partes.push(t.glossario.familia(termo.nome[idioma]))
+    if (!variacao && termo.variacoes) {
+      partes.push(`${t.glossario.variacoes}:`)
+      termo.variacoes.forEach((outra) => partes.push(`${outra.nome[idioma]}${outra.detalhe ? `: ${outra.detalhe[idioma]}` : ''}.`))
+    }
+    return partes.join(' ')
+  }
+
+  function ouvir(chave: string) {
+    setEscolhido(chave)
+    setPedido((anterior) => anterior + 1)
+  }
+
   const nada = principais.length === 0 && listaSugestoes.length === 0
+
+  const cartaoEscolhido = principais.find((cartao) => cartao.chave === escolhido)
+  const esperandoDigitar = filtro !== filtroParado
+  const textoParaLer = cartaoEscolhido
+    ? textoDoCartao(cartaoEscolhido)
+    : esperandoDigitar
+      ? ''
+      : nada
+        ? t.glossario.nenhum
+        : [procurado ? '' : `${t.glossario.abas[aba]}.`, ...principais.map(textoDoCartao)].filter(Boolean).join(' ')
 
   return (
     <div className="tela">
@@ -84,13 +135,13 @@ export function Glossario() {
           type="search"
           placeholder={t.glossario.exemplo}
           value={filtro}
-          onChange={(evento) => setFiltro(evento.target.value)}
+          onChange={(evento) => buscar(evento.target.value)}
         />
       </div>
 
       <div className="faces__botoes glossario__abas" role="group" aria-label={t.glossario.mostrar}>
         {ABAS.map((id) => (
-          <button key={id} type="button" className="faces__botao" aria-pressed={aba === id} onClick={() => setAba(id)}>
+          <button key={id} type="button" className="faces__botao" aria-pressed={aba === id} onClick={() => mudarAba(id)}>
             {t.glossario.abas[id]}
           </button>
         ))}
@@ -107,13 +158,24 @@ export function Glossario() {
         <dl className="lista-termos">
           {principais.map(({ chave, termo, variacao }) => (
             <div key={chave} className="cartao">
-              <dt className="termo__nome">
-                {(variacao ?? termo).nome[idioma]}{' '}
-                {idioma === 'pt' && (variacao ?? termo).original !== (variacao ?? termo).nome.pt && (
-                  <span lang="en" className="termo__original">
-                    {(variacao ?? termo).original}
-                  </span>
-                )}
+              <dt className="termo__cabeca">
+                <span className="termo__nome">
+                  {(variacao ?? termo).nome[idioma]}{' '}
+                  {idioma === 'pt' && (variacao ?? termo).original !== (variacao ?? termo).nome.pt && (
+                    <span lang="en" className="termo__original">
+                      {(variacao ?? termo).original}
+                    </span>
+                  )}
+                </span>
+                <button
+                  type="button"
+                  className="botao-redondo termo__ouvir"
+                  aria-label={t.glossario.ouvir((variacao ?? termo).nome[idioma])}
+                  title={t.glossario.ouvir((variacao ?? termo).nome[idioma])}
+                  onClick={() => ouvir(chave)}
+                >
+                  <Icone nome="tocar" tamanho={20} />
+                </button>
               </dt>
               {idioma === 'pt' && termo.adaptacao && (
                 <dd className="termo__adaptacao">{t.glossario.adaptacao(termo.adaptacao)}</dd>
@@ -152,7 +214,7 @@ export function Glossario() {
           <ul className="lista-chips">
             {listaSugestoes.map((nome) => (
               <li key={nome}>
-                <button type="button" className="chip" onClick={() => setFiltro(nome)}>
+                <button type="button" className="chip" onClick={() => buscar(nome)}>
                   {nome}
                 </button>
               </li>
@@ -160,6 +222,9 @@ export function Glossario() {
           </ul>
         </section>
       )}
+      <div className="carta__player glossario__player">
+        <PlayerDeVoz texto={textoParaLer} idiomaDaFala={idioma === 'pt' ? 'pt-BR' : 'en'} pedido={pedido} />
+      </div>
       <FimDeSecao />
     </div>
   )

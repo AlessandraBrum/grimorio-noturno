@@ -1,5 +1,15 @@
 [
   {
+    "data": "2026-12-07",
+    "pt": {
+      "titulo": "Glossário lido em voz alta",
+      "texto": "O glossário agora tem o mesmo player da carta, com velocidade, play e pausa. Cada palavra tem um botão para ouvir só ela. Com a leitura automática ligada, o resultado da busca é lido sozinho."
+    },
+    "en": {
+      "titulo": "Glossary read aloud",
+      "texto": "The glossary now has the same player as the card screen, with speed, play and pause. Each word has a button to hear just that word. With automatic reading on, search results are read aloud."
+    }
+  },  {
     "data": "2026-12-05",
     "pt": {
       "titulo": "Glossário maior, com abas",

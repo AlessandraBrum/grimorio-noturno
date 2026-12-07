@@ -5,7 +5,7 @@ import { Icone } from './Icone'
 
 const VELOCIDADES = [0.5, 1, 1.5, 2, 3, 5, 10]
 
-export function PlayerDeVoz({ texto, idiomaDaFala }: { texto: string; idiomaDaFala: string }) {
+export function PlayerDeVoz({ texto, idiomaDaFala, pedido = 0 }: { texto: string; idiomaDaFala: string; pedido?: number }) {
   const { t, preferencias, mudar } = usePreferencias()
   const leitura = useLeitura()
   const [velocidadeAnunciada, setVelocidadeAnunciada] = useState('')
@@ -21,9 +21,13 @@ export function PlayerDeVoz({ texto, idiomaDaFala }: { texto: string; idiomaDaFa
     lerAgoraRef.current = lerAgora
   })
 
+  const ultimoPedidoRef = useRef(pedido)
+
   useEffect(() => {
-    if (preferencias.lerSozinho) lerAgoraRef.current()
-  }, [texto, preferencias.lerSozinho])
+    const pediu = pedido !== ultimoPedidoRef.current
+    ultimoPedidoRef.current = pedido
+    if (pediu || preferencias.lerSozinho) lerAgoraRef.current()
+  }, [texto, pedido, preferencias.lerSozinho])
 
   if (!leitura.disponivel) {
     return <p className="aviso">{t.player.indisponivel}</p>

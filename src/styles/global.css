@@ -1373,6 +1373,17 @@ body::before {
   gap: var(--espaco-3);
 }
 
+.termo__cabeca {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--espaco-3);
+}
+
+.termo__ouvir {
+  flex-shrink: 0;
+}
+
 .termo__nome {
   font-weight: 800;
   font-size: 1.1875rem;
@@ -1729,6 +1740,15 @@ body::before {
     position: static;
     padding-block: 0;
     background: none;
+  }
+
+  .glossario__player {
+    position: sticky;
+    bottom: calc(var(--espaco-4) + env(safe-area-inset-bottom, 0px));
+    width: fit-content;
+    margin-inline: auto;
+    background: var(--noite);
+    border-radius: var(--raio-lg);
   }
 
   .carta__player .player {
