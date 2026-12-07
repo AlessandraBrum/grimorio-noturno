@@ -1,10 +1,21 @@
+import { useRef } from 'react'
 import { CartaoAutora } from '../components/CartaoAutora'
 import { Icone } from '../components/Icone'
 import { FimDeSecao } from '../components/SetaTopo'
 import { usePreferencias } from '../contexto/usePreferencias'
 
 export function Ajuda() {
-  const { t } = usePreferencias()
+  const { t, preferencias } = usePreferencias()
+  const instalarRef = useRef<HTMLDetailsElement>(null)
+  const tutorial = t.ajuda.tutorial
+
+  function irParaInstalar() {
+    const topico = instalarRef.current
+    if (!topico) return
+    topico.open = true
+    topico.scrollIntoView({ block: 'start' })
+    topico.querySelector('summary')?.focus()
+  }
 
   return (
     <div className="tela">
@@ -14,6 +25,50 @@ export function Ajuda() {
         </h1>
         <p className="texto-apoio">{t.ajuda.apoio}</p>
       </div>
+
+      <section className="tutorial" aria-labelledby="titulo-tutorial">
+        <div className="tutorial__topo">
+          <h2 id="titulo-tutorial" className="titulo-secao">{tutorial.titulo}</h2>
+          <p className="texto-apoio">{tutorial.apoio}</p>
+        </div>
+        <div className="sanfona">
+          {tutorial.topicos.map((topico) => (
+            <details
+              key={topico.id}
+              name="topicos-do-tutorial"
+              ref={topico.id === 'instalar' ? instalarRef : undefined}
+            >
+              <summary>
+                <h3 className="titulo-secao">{topico.titulo}</h3>
+                <Icone nome="baixo" tamanho={20} className="sanfona__seta" />
+              </summary>
+              <ol className="tutorial__passos">
+                {topico.passos.map((passo, indice) => (
+                  <li key={passo} className="minicard">
+                    <img
+                      className="minicard__imagem"
+                      src={`/tutorial/${preferencias.idioma}/${topico.id}-${indice + 1}.webp`}
+                      alt=""
+                      width={390}
+                      height={260}
+                      loading="lazy"
+                      decoding="async"
+                    />
+                    <div className="minicard__texto">
+                      {topico.passos.length > 1 && (
+                        <p className="minicard__numero" aria-hidden="true">
+                          {tutorial.passo(indice + 1, topico.passos.length)}
+                        </p>
+                      )}
+                      <p>{passo}</p>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+            </details>
+          ))}
+        </div>
+      </section>
 
       <div className="sanfona">
         {t.ajuda.itens.map(([titulo, texto], indice) => (
@@ -25,6 +80,18 @@ export function Ajuda() {
             <p className="sanfona__conteudo">{texto}</p>
           </details>
         ))}
+        <details name="topicos-da-ajuda">
+          <summary>
+            <h2 className="titulo-secao">{t.ajuda.atualizacoes.titulo}</h2>
+            <Icone nome="baixo" tamanho={20} className="sanfona__seta" />
+          </summary>
+          <div className="sanfona__conteudo tutorial__atualizacoes">
+            <p>{t.ajuda.atualizacoes.texto}</p>
+            <button type="button" className="link-acao tutorial__ir" onClick={irParaInstalar}>
+              {tutorial.verInstalar}
+            </button>
+          </div>
+        </details>
       </div>
 
       <CartaoAutora idTitulo="ajuda-autora" />

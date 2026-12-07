@@ -2,6 +2,17 @@
   {
     "data": "2026-12-07",
     "pt": {
+      "titulo": "Tutorial na Ajuda",
+      "texto": "A Ajuda agora tem um passo a passo de cada parte do app, com imagens: encontrar e ouvir uma carta, velocidade da voz, leitura automática, Glossário, Modo de leitura, Ajustes e como instalar. Também explica como receber as atualizações."
+    },
+    "en": {
+      "titulo": "Tutorial in Help",
+      "texto": "Help now has a step-by-step guide to each part of the app, with pictures: finding and listening to a card, voice speed, automatic reading, Glossary, Reading mode, Settings and how to install. It also explains how to get updates."
+    }
+  },
+  {
+    "data": "2026-12-07",
+    "pt": {
       "titulo": "Leitura automática no Modo de leitura",
       "texto": "O botão de ler toda carta automaticamente agora também fica no Modo de leitura, logo abaixo da prévia. Ele continua no menu de ajustes."
     },

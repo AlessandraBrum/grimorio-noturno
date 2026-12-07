@@ -191,6 +191,84 @@ const pt = {
     ] as Array<[string, string]>,
     sobreLink: 'Sobre o app, privacidade e quem fez',
     voltarParaAjuda: 'Voltar para Ajuda',
+    tutorial: {
+      titulo: 'Como usar o Grimório',
+      apoio: 'Passo a passo de cada parte do app. Toque em um assunto para abrir.',
+      passo: (n: number, total: number) => `Passo ${n} de ${total}`,
+      verInstalar: 'Ver como instalar',
+      topicos: [
+        {
+          id: 'buscar',
+          titulo: 'Encontrar uma carta',
+          passos: [
+            'Na tela Buscar, toque em “Digitar nome da carta” e escreva o nome. Toque em uma das sugestões para abrir a carta.',
+            'Prefere falar? Toque em “Falar o nome” e diga o nome da carta.',
+            'Com a carta na mão, toque em “Escanear com a câmera” e aponte para a carta. Não precisa tirar foto: a carta abre sozinha quando é reconhecida.',
+          ],
+        },
+        {
+          id: 'ouvir',
+          titulo: 'Ouvir a carta',
+          passos: [
+            'Quando a carta abre, ela é lida em voz alta sozinha.',
+            'Para ouvir de novo, toque em “Ler em voz alta”, o botão redondo maior. O mesmo botão pausa e continua.',
+          ],
+        },
+        {
+          id: 'velocidade',
+          titulo: 'Mudar a velocidade da voz',
+          passos: [
+            'Toque em “Diminuir a velocidade”, à esquerda, ou em “Aumentar a velocidade”, à direita. A velocidade escolhida aparece no meio e vale para as próximas leituras.',
+          ],
+        },
+        {
+          id: 'automatica',
+          titulo: 'Ligar ou desligar a leitura automática',
+          passos: [
+            'Na carta, o botão de som fica ao lado de “Ler em voz alta”. Toque nele para ligar ou desligar. Com o alto-falante riscado, a carta não é lida sozinha.',
+            'Na aba Leitura, use o interruptor “Ler toda carta automaticamente”.',
+            'O mesmo interruptor também está no menu Ajustes.',
+          ],
+        },
+        {
+          id: 'glossario',
+          titulo: 'Ouvir o Glossário',
+          passos: [
+            'Na aba Glossário, escreva uma palavra em “Procurar palavra” ou escolha uma das abas.',
+            'Toque em “Ouvir”, o botão redondo do cartão, para ouvir só aquela palavra. Toque de novo para pausar.',
+            'Com a leitura automática ligada, as palavras encontradas são lidas sozinhas. O player no fim da página tem os mesmos botões da carta.',
+          ],
+        },
+        {
+          id: 'leitura',
+          titulo: 'Deixar o texto mais fácil de ler',
+          passos: [
+            'Na aba Leitura, escolha o tamanho da letra, o espaçamento e o contraste. A mudança vale na hora, e a Prévia mostra como fica.',
+          ],
+        },
+        {
+          id: 'ajustes',
+          titulo: 'Abrir o menu Ajustes',
+          passos: [
+            'Toque em “Abrir ajustes”, o botão de três linhas no canto de cima, à direita.',
+            'No menu, você muda o idioma, o tema e as animações. Para fechar, toque em “Fechar ajustes” ou fora do menu.',
+          ],
+        },
+        {
+          id: 'instalar',
+          titulo: 'Instalar o Grimório',
+          passos: [
+            'Toque em “Abrir ajustes”, o botão de três linhas no canto de cima, à direita.',
+            'Toque em “Instalar o Grimório”, o primeiro botão do menu.',
+            'Se a instalação não abrir sozinha, aparecem os passos para o seu aparelho. Siga esses passos.',
+          ],
+        },
+      ] as Array<{ id: string; titulo: string; passos: string[] }>,
+    },
+    atualizacoes: {
+      titulo: 'Atualizações',
+      texto: 'O Grimório não é baixado de uma loja de apps. Para receber as novidades, atualize a página ou feche o app e abra de novo, com internet. Se mesmo assim não mudar, desinstale e instale de novo. Para ver o que mudou, abra Ajustes e toque em Novidades.',
+    },
   },
   sobre: {
     titulo: 'Sobre',
@@ -462,6 +540,84 @@ const en: Textos = {
     ],
     sobreLink: 'About the app, privacy and who made it',
     voltarParaAjuda: 'Back to Help',
+    tutorial: {
+      titulo: 'How to use Grimório',
+      apoio: 'Step by step for each part of the app. Tap a topic to open it.',
+      passo: (n: number, total: number) => `Step ${n} of ${total}`,
+      verInstalar: 'See how to install',
+      topicos: [
+        {
+          id: 'buscar',
+          titulo: 'Find a card',
+          passos: [
+            'On the Search screen, tap “Type the card name” and write the name. Tap one of the suggestions to open the card.',
+            'Rather speak? Tap “Say the name” and say the card name.',
+            'With the card in hand, tap “Scan with the camera” and point it at the card. No need to take a photo: the card opens by itself once it is recognized.',
+          ],
+        },
+        {
+          id: 'ouvir',
+          titulo: 'Listen to the card',
+          passos: [
+            'When the card opens, it is read aloud by itself.',
+            'To hear it again, tap “Read aloud”, the bigger round button. The same button pauses and resumes.',
+          ],
+        },
+        {
+          id: 'velocidade',
+          titulo: 'Change the voice speed',
+          passos: [
+            'Tap “Slow down”, on the left, or “Speed up”, on the right. The chosen speed shows in the middle and is used for the next readings.',
+          ],
+        },
+        {
+          id: 'automatica',
+          titulo: 'Turn automatic reading on or off',
+          passos: [
+            'On the card, the sound button is next to “Read aloud”. Tap it to turn it on or off. When the speaker is crossed out, the card is not read by itself.',
+            'On the Reading tab, use the “Read every card automatically” switch.',
+            'The same switch is also in the Settings menu.',
+          ],
+        },
+        {
+          id: 'glossario',
+          titulo: 'Listen to the Glossary',
+          passos: [
+            'On the Glossary tab, type a word in “Find a word” or pick one of the tabs.',
+            'Tap “Listen”, the round button on the card, to hear only that word. Tap it again to pause.',
+            'With automatic reading on, the words found are read by themselves. The player at the end of the page has the same buttons as the card.',
+          ],
+        },
+        {
+          id: 'leitura',
+          titulo: 'Make the text easier to read',
+          passos: [
+            'On the Reading tab, choose the text size, spacing and contrast. Changes apply right away, and the Preview shows how it looks.',
+          ],
+        },
+        {
+          id: 'ajustes',
+          titulo: 'Open the Settings menu',
+          passos: [
+            'Tap “Open settings”, the three-line button in the top right corner.',
+            'In the menu, you change the language, the theme and the animations. To close it, tap “Close settings” or outside the menu.',
+          ],
+        },
+        {
+          id: 'instalar',
+          titulo: 'Install Grimório',
+          passos: [
+            'Tap “Open settings”, the three-line button in the top right corner.',
+            'Tap “Install Grimório”, the first button in the menu.',
+            'If the install prompt does not open by itself, the steps for your device show up. Follow those steps.',
+          ],
+        },
+      ] as Array<{ id: string; titulo: string; passos: string[] }>,
+    },
+    atualizacoes: {
+      titulo: 'Updates',
+      texto: "Grimório doesn't come from an app store. To get what's new, refresh the page, or close the app and open it again, with internet. If it still doesn't change, uninstall it and install it again. To see what changed, open Settings and tap What's new.",
+    },
   },
   sobre: {
     titulo: 'About',

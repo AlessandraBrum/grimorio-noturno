@@ -2116,6 +2116,88 @@ body::before {
   font-weight: 800;
 }
 
+.tutorial {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-4);
+}
+
+.tutorial details {
+  scroll-margin-top: 96px;
+}
+
+.tutorial__topo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-2);
+}
+
+.tutorial__passos {
+  list-style: none;
+  margin: 0;
+  padding: 0 var(--espaco-4) var(--espaco-4);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--espaco-3);
+}
+
+.minicard {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: var(--raio-sm);
+  border: 1px solid var(--borda);
+  background: var(--veu-alto);
+}
+
+.minicard__imagem {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  border-bottom: 1px solid var(--borda);
+}
+
+.minicard__texto {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-1);
+  padding: var(--espaco-3) var(--espaco-4) var(--espaco-4);
+}
+
+.minicard__numero {
+  font-size: 0.875rem;
+  font-weight: 800;
+  color: var(--lua);
+}
+
+.tutorial__atualizacoes {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--espaco-2);
+}
+
+.tutorial__ir {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+@media (min-width: 600px) {
+  .tutorial__passos {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .tutorial__passos {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
 .ajuda__contato:hover {
   color: var(--sobre-vinho);
 }
