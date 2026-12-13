@@ -966,6 +966,28 @@ export const GLOSSARIO: Termo[] = [
     tags: ['crime', 'alvo', 'target', 'oponente', 'opponent', 'fora da lei', 'outlaw', 'thunder junction'],
   },
   {
+    id: 'evolve',
+    categoria: 'palavras',
+    original: 'Evolve',
+    nome: { pt: 'Evoluir', en: 'Evolve' },
+    definicao: {
+      pt: 'Toda vez que outra criatura entrar no campo de batalha sob seu controle, se o poder ou a resistência dela for maior que o desta criatura, coloque um marcador +1/+1 nesta criatura.',
+      en: 'Whenever another creature enters the battlefield under your control, if that creature has greater power or toughness than this creature, put a +1/+1 counter on this creature.',
+    },
+    tags: ['marcador', 'counter', '+1/+1', 'crescer', 'grow', 'poder', 'power', 'resistência', 'toughness', 'simic', 'ravnica'],
+  },
+  {
+    id: 'meld',
+    categoria: 'palavras',
+    original: 'Meld',
+    nome: { pt: 'Fundir', en: 'Meld' },
+    definicao: {
+      pt: 'Dois cards específicos se juntam em um só. Quando a condição escrita no card é cumprida e você é dono dos dois e controla os dois, exile-os e coloque-os no campo de batalha juntos, com o verso para cima, formando um único permanente maior, como Bruna e Gisela, que se fundem em Brisela. O card parceiro avisa “Funde-se com…”. Se o permanente fundido sair do campo de batalha, os dois cards vão juntos, separados de novo.',
+      en: 'Two specific cards join into one. When the condition written on the card is met and you own and control both, exile them and put them onto the battlefield together, back face up, as one bigger permanent, like Bruna and Gisela melding into Brisela. The partner card says “Melds with…”. If the melded permanent leaves the battlefield, both cards go together, separate again.',
+    },
+    tags: ['fundir', 'meld', 'juntar', 'merge', 'combinar', 'combine', 'verso', 'back face', 'exilar', 'exile', 'brisela', 'bruna', 'gisela', 'urza'],
+  },
+  {
     id: 'creature',
     categoria: 'tipos',
     original: 'Creature',
