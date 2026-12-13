@@ -988,6 +988,17 @@ export const GLOSSARIO: Termo[] = [
     tags: ['fundir', 'meld', 'juntar', 'merge', 'combinar', 'combine', 'verso', 'back face', 'exilar', 'exile', 'brisela', 'bruna', 'gisela', 'urza'],
   },
   {
+    id: 'living-weapon',
+    categoria: 'palavras',
+    original: 'Living weapon',
+    nome: { pt: 'Arma viva', en: 'Living weapon' },
+    definicao: {
+      pt: 'Quando este Equipamento entrar no campo de batalha, crie uma ficha de criatura Germe Phyrexiano preta 0/0 e anexe o Equipamento a ela. O Germe sozinho morreria por ter resistência 0, mas sobrevive com o bônus do Equipamento. Se o Germe morrer, o Equipamento continua no campo e pode ser equipado em outra criatura pagando o custo de equipar.',
+      en: 'When this Equipment enters the battlefield, create a 0/0 black Phyrexian Germ creature token and attach this Equipment to it. On its own the Germ would die with 0 toughness, but it survives with the Equipment’s bonus. If the Germ dies, the Equipment stays on the battlefield and can be attached to another creature by paying its equip cost.',
+    },
+    tags: ['equipamento', 'equipment', 'equipar', 'equip', 'germe', 'germ', 'ficha', 'token', 'phyrexiano', 'phyrexian', 'anexar', 'attach'],
+  },
+  {
     id: 'creature',
     categoria: 'tipos',
     original: 'Creature',
