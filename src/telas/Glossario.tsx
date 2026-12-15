@@ -5,6 +5,7 @@ import { PlayerDeVoz } from '../components/PlayerDeVoz'
 import { useLeitura } from '../hooks/useLeitura'
 import { FimDeSecao } from '../components/SetaTopo'
 import { usePreferencias } from '../contexto/usePreferencias'
+import { esquecerBuscaPedida, verBuscaPedida } from '../navegacao'
 import { GLOSSARIO, type Categoria, type Termo, type Variacao } from '../data/glossario'
 
 function normalizarBusca(texto: string) {
@@ -30,12 +31,14 @@ interface Cartao {
 export function Glossario() {
   const { t, preferencias } = usePreferencias()
   const idioma = preferencias.idioma
-  const [filtro, setFiltro] = useState('')
+  const [filtro, setFiltro] = useState(verBuscaPedida)
   const [aba, setAba] = useState<Categoria | 'todas'>('todas')
-  const [filtroParado, setFiltroParado] = useState('')
+  const [filtroParado, setFiltroParado] = useState(filtro)
   const [escolhido, setEscolhido] = useState<string | null>(null)
   const [pedido, setPedido] = useState(0)
   const leitura = useLeitura()
+
+  useEffect(() => esquecerBuscaPedida(), [])
 
   useEffect(() => {
     const espera = window.setTimeout(() => setFiltroParado(filtro), 800)
@@ -234,7 +237,7 @@ export function Glossario() {
         </section>
       )}
       <div className="carta__player glossario__player">
-        <PlayerDeVoz texto={textoParaLer} idiomaDaFala={idioma === 'pt' ? 'pt-BR' : 'en'} pedido={pedido} leituraExterna={leitura} />
+        <PlayerDeVoz texto={textoParaLer} idiomaDaFala={idioma === 'pt' ? 'pt-BR' : 'en'} pedido={pedido} leituraExterna={leitura} automatico={Boolean(procurado)} />
       </div>
       <FimDeSecao />
     </div>

@@ -10,11 +10,13 @@ export function PlayerDeVoz({
   idiomaDaFala,
   pedido = 0,
   leituraExterna,
+  automatico = true,
 }: {
   texto: string
   idiomaDaFala: string
   pedido?: number
   leituraExterna?: Leitura
+  automatico?: boolean
 }) {
   const { t, preferencias, mudar } = usePreferencias()
   const leituraPropria = useLeitura()
@@ -37,8 +39,8 @@ export function PlayerDeVoz({
   useEffect(() => {
     const pediu = pedido !== ultimoPedidoRef.current
     ultimoPedidoRef.current = pedido
-    if (pediu || preferencias.lerSozinho) lerAgoraRef.current()
-  }, [texto, pedido, preferencias.lerSozinho])
+    if (pediu || (automatico && preferencias.lerSozinho)) lerAgoraRef.current()
+  }, [texto, pedido, preferencias.lerSozinho, automatico])
 
   if (!leitura.disponivel) {
     return <p className="aviso">{t.player.indisponivel}</p>

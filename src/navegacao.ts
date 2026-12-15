@@ -28,3 +28,17 @@ export function useTela() {
 
   return { tela, irPara }
 }
+
+let buscaPedida = ''
+
+export function abrirGlossarioCom(nome: string) {
+  buscaPedida = nome
+}
+
+export function verBuscaPedida() {
+  return buscaPedida
+}
+
+export function esquecerBuscaPedida() {
+  buscaPedida = ''
+}

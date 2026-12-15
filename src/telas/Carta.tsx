@@ -4,6 +4,7 @@ import { PlayerDeVoz } from '../components/PlayerDeVoz'
 import { FimDeSecao } from '../components/SetaTopo'
 import { usePreferencias } from '../contexto/usePreferencias'
 import { termosDaCarta } from '../data/glossario'
+import { abrirGlossarioCom } from '../navegacao'
 import { CONTATO } from '../i18n/contato'
 import { TEXTOS } from '../i18n/textos'
 import type { Card, FaceDaCarta } from '../types/card'
@@ -180,7 +181,7 @@ export function Carta({ carta, aoReportar }: Props) {
                     <ul className="lista-chips">
                       {termos.map((termo) => (
                         <li key={termo.id}>
-                          <a className="chip" href={`#glossario`}>
+                          <a className="chip" href="#glossario" onClick={() => abrirGlossarioCom(termo.nome[idioma])}>
                             {t.carta.oQueE(termo.nome[idioma])}
                           </a>
                         </li>

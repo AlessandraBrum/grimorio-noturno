@@ -1,5 +1,16 @@
 [
   {
+    "data": "2026-12-15",
+    "pt": {
+      "titulo": "Glossário mais direto",
+      "texto": "Ao abrir o Glossário, a leitura automática não lê mais a lista inteira: lê só o termo que você buscar. E os botões \"o que é?\" da carta abrem o Glossário direto no termo."
+    },
+    "en": {
+      "titulo": "Quicker Glossary",
+      "texto": "Opening the Glossary no longer reads the whole list aloud: automatic reading only reads the term you search for. The \"what is it?\" buttons on a card now open the Glossary right on that term."
+    }
+  },
+  {
     "data": "2026-12-07",
     "pt": {
       "titulo": "Tutorial na Ajuda",
