@@ -8,6 +8,7 @@ export function Ajuda() {
   const { t, preferencias } = usePreferencias()
   const instalarRef = useRef<HTMLDetailsElement>(null)
   const tutorial = t.ajuda.tutorial
+  const acessibilidade = t.ajuda.acessibilidade
 
   function fecharOsOutros(evento: SyntheticEvent<HTMLDetailsElement>) {
     const aberto = evento.currentTarget
@@ -33,6 +34,37 @@ export function Ajuda() {
         </h1>
         <p className="texto-apoio">{t.ajuda.apoio}</p>
       </div>
+
+      <section className="tutorial tutorial--destaque" aria-labelledby="titulo-acessibilidade">
+        <div className="tutorial__topo">
+          <h2 id="titulo-acessibilidade" className="titulo-secao">{acessibilidade.titulo}</h2>
+          <p className="texto-apoio">{acessibilidade.apoio}</p>
+        </div>
+        <div className="sanfona">
+          {acessibilidade.topicos.map((topico) => (
+            <details key={topico.id} name="topicos-da-ajuda" onToggle={fecharOsOutros}>
+              <summary>
+                <h3 className="titulo-secao">{topico.titulo}</h3>
+                <Icone nome="baixo" tamanho={20} className="sanfona__seta" />
+              </summary>
+              <ol className="tutorial__passos">
+                {topico.passos.map((passo, indice) => (
+                  <li key={passo} className="minicard">
+                    <div className="minicard__texto">
+                      {topico.passos.length > 1 && (
+                        <p className="minicard__numero" aria-hidden="true">
+                          {tutorial.passo(indice + 1, topico.passos.length)}
+                        </p>
+                      )}
+                      <p>{passo}</p>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+            </details>
+          ))}
+        </div>
+      </section>
 
       <section className="tutorial" aria-labelledby="titulo-tutorial">
         <div className="tutorial__topo">

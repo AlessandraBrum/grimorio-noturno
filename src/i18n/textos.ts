@@ -265,6 +265,82 @@ const pt = {
         },
       ] as Array<{ id: string; titulo: string; passos: string[] }>,
     },
+    acessibilidade: {
+      titulo: 'Para quem ajuda a usar o Grimório',
+      apoio: 'Para quem ajuda uma pessoa que não enxerga: como ligar os recursos do celular ou do computador e usar o Grimório com eles. Os nomes dos menus podem mudar um pouco de um aparelho para outro. Se não achar, use a busca das configurações.',
+      topicos: [
+        {
+          id: 'talkback',
+          titulo: 'Ligar o leitor de tela no Android (TalkBack)',
+          passos: [
+            'Abra Configurações, toque em Acessibilidade e depois em TalkBack. Ative “Usar o TalkBack”.',
+            'Para ter um atalho, ative “Atalho do TalkBack” na mesma tela. Depois, segure as duas teclas de volume por alguns segundos para ligar ou desligar.',
+            'Também dá para dizer “Ok Google, ativa o TalkBack” ou “Ok Google, desativa o TalkBack”.',
+          ],
+        },
+        {
+          id: 'talkback-gestos',
+          titulo: 'Usar o Grimório com o TalkBack',
+          passos: [
+            'Deslize um dedo para a direita para ir ao próximo item e para a esquerda para voltar. O TalkBack fala o nome de cada item.',
+            'Toque duas vezes para ativar o item que acabou de ser falado, como “Escanear com a câmera”.',
+            'Deslize dois dedos para cima ou para baixo para rolar a página. Toque com dois dedos para pausar ou retomar a fala do TalkBack.',
+          ],
+        },
+        {
+          id: 'voiceover',
+          titulo: 'Ligar o leitor de tela no iPhone (VoiceOver)',
+          passos: [
+            'Abra Ajustes, toque em Acessibilidade e depois em VoiceOver. Ative “VoiceOver”.',
+            'Para ter um atalho, abra Ajustes, Acessibilidade, Atalho de Acessibilidade e escolha VoiceOver. Depois, aperte três vezes o botão lateral para ligar ou desligar. No iPhone SE, é o botão de Início.',
+            'Também dá para pedir à Siri: “Ative o VoiceOver” ou “Desative o VoiceOver”.',
+          ],
+        },
+        {
+          id: 'voiceover-gestos',
+          titulo: 'Usar o Grimório com o VoiceOver',
+          passos: [
+            'Toque em um item para ouvir o nome dele. Deslize um dedo para a direita para ir ao próximo item e para a esquerda para voltar.',
+            'Toque duas vezes para ativar o item selecionado, como “Escanear com a câmera”.',
+            'Deslize três dedos para cima ou para baixo para rolar a página. Toque com dois dedos para pausar ou continuar a fala do VoiceOver.',
+          ],
+        },
+        {
+          id: 'nvda',
+          titulo: 'Leitor de tela no computador com Windows (NVDA)',
+          passos: [
+            'O NVDA é gratuito e funciona no computador com Windows. Baixe em nvaccess.org/download e instale.',
+            'Para ligar, aperte Ctrl + Alt + N. Para desligar, aperte Insert + Q e depois Enter.',
+            'No Grimório, aperte Tab para ir ao próximo botão ou link e Enter para ativar. A tecla H pula para o próximo título. Aperte Ctrl para parar a fala.',
+          ],
+        },
+        {
+          id: 'narrador',
+          titulo: 'Leitor de tela no computador com Windows (Narrador)',
+          passos: [
+            'O Narrador já vem no Windows, de graça. Para ligar ou desligar, aperte a tecla Windows + Ctrl + Enter.',
+            'Também dá para ligar em Configurações, Acessibilidade, Narrador.',
+            'No Grimório, aperte Tab para ir ao próximo botão ou link e Enter para ativar. Aperte Ctrl para parar a fala.',
+          ],
+        },
+        {
+          id: 'letra',
+          titulo: 'Aumentar a letra do celular',
+          passos: [
+            'No Android, abra Configurações, procure “Tamanho da fonte” e mova o controle deslizante.',
+            'No iPhone, abra Ajustes, toque em Acessibilidade, Tela e Tamanho do Texto e depois em Texto Maior. Ative “Tamanhos Maiores” e escolha o tamanho.',
+            'Só no Grimório, a aba Leitura também muda o tamanho da letra, o espaçamento e o contraste.',
+          ],
+        },
+        {
+          id: 'duas-vozes',
+          titulo: 'Leitor de tela e a voz do Grimório',
+          passos: [
+            'O Grimório lê a carta sozinho quando ela abre. Com o leitor de tela ligado, as duas vozes podem falar ao mesmo tempo. Para ouvir só uma, pause o leitor de tela (no celular, toque com dois dedos; no computador, aperte Ctrl) ou desligue a leitura automática, como mostra o tópico “Ligar ou desligar a leitura automática”.',
+          ],
+        },
+      ] as Array<{ id: string; titulo: string; passos: string[] }>,
+    },
     atualizacoes: {
       titulo: 'Atualizações',
       texto: 'O Grimório não é baixado de uma loja de apps. Para receber as novidades, atualize a página ou feche o app e abra de novo, com internet. Se mesmo assim não mudar, desinstale e instale de novo. Para ver o que mudou, abra Ajustes e toque em Novidades.',
@@ -610,6 +686,82 @@ const en: Textos = {
             'Tap “Open settings”, the three-line button in the top right corner.',
             'Tap “Install Grimório”, the first button in the menu.',
             'If the install prompt does not open by itself, the steps for your device show up. Follow those steps.',
+          ],
+        },
+      ] as Array<{ id: string; titulo: string; passos: string[] }>,
+    },
+    acessibilidade: {
+      titulo: 'For those helping someone use Grimório',
+      apoio: 'For anyone helping a person who cannot see: how to turn on the phone or computer features and use Grimório with them. Menu names may change a little from one device to another. If you cannot find one, use the search in settings.',
+      topicos: [
+        {
+          id: 'talkback',
+          titulo: 'Turn on the screen reader on Android (TalkBack)',
+          passos: [
+            'Open Settings, tap Accessibility and then TalkBack. Turn on “Use TalkBack”.',
+            'For a shortcut, turn on “TalkBack shortcut” on the same screen. Then hold both volume keys for a few seconds to turn it on or off.',
+            'You can also say “Hey Google, turn on TalkBack” or “Hey Google, turn off TalkBack”.',
+          ],
+        },
+        {
+          id: 'talkback-gestos',
+          titulo: 'Use Grimório with TalkBack',
+          passos: [
+            'Swipe right with one finger to go to the next item and left to go back. TalkBack says the name of each item.',
+            'Double-tap to activate the item it just said, like “Scan with the camera”.',
+            'Swipe up or down with two fingers to scroll the page. Tap with two fingers to pause or resume TalkBack speech.',
+          ],
+        },
+        {
+          id: 'voiceover',
+          titulo: 'Turn on the screen reader on iPhone (VoiceOver)',
+          passos: [
+            'Open Settings, tap Accessibility and then VoiceOver. Turn on “VoiceOver”.',
+            'For a shortcut, open Settings, Accessibility, Accessibility Shortcut and choose VoiceOver. Then press the side button three times to turn it on or off. On iPhone SE, use the Home button.',
+            'You can also ask Siri: “Turn on VoiceOver” or “Turn off VoiceOver”.',
+          ],
+        },
+        {
+          id: 'voiceover-gestos',
+          titulo: 'Use Grimório with VoiceOver',
+          passos: [
+            'Tap an item to hear its name. Swipe right with one finger to go to the next item and left to go back.',
+            'Double-tap to activate the selected item, like “Scan with the camera”.',
+            'Swipe up or down with three fingers to scroll the page. Tap with two fingers to pause or resume VoiceOver speech.',
+          ],
+        },
+        {
+          id: 'nvda',
+          titulo: 'Screen reader on a Windows computer (NVDA)',
+          passos: [
+            'NVDA is free and works on Windows computers. Download it at nvaccess.org/download and install it.',
+            'To turn it on, press Ctrl + Alt + N. To turn it off, press Insert + Q and then Enter.',
+            'In Grimório, press Tab to go to the next button or link and Enter to activate it. The H key jumps to the next heading. Press Ctrl to stop speech.',
+          ],
+        },
+        {
+          id: 'narrador',
+          titulo: 'Screen reader on a Windows computer (Narrator)',
+          passos: [
+            'Narrator comes with Windows for free. To turn it on or off, press the Windows key + Ctrl + Enter.',
+            'You can also turn it on in Settings, Accessibility, Narrator.',
+            'In Grimório, press Tab to go to the next button or link and Enter to activate it. Press Ctrl to stop speech.',
+          ],
+        },
+        {
+          id: 'letra',
+          titulo: 'Make the phone text bigger',
+          passos: [
+            'On Android, open Settings, search for “Font size” and move the slider.',
+            'On iPhone, open Settings, tap Accessibility, Display & Text Size and then Larger Text. Turn on “Larger Accessibility Sizes” and choose the size.',
+            'Inside Grimório only, the Reading tab also changes the text size, spacing and contrast.',
+          ],
+        },
+        {
+          id: 'duas-vozes',
+          titulo: 'Screen reader and Grimório voice',
+          passos: [
+            'Grimório reads the card by itself when it opens. With the screen reader on, both voices may speak at the same time. To hear only one, pause the screen reader (on a phone, tap with two fingers; on a computer, press Ctrl), or turn off automatic reading, as shown in the “Turn automatic reading on or off” topic.',
           ],
         },
       ] as Array<{ id: string; titulo: string; passos: string[] }>,

@@ -1428,6 +1428,10 @@ body::before {
   display: none;
 }
 
+.sanfona__seta {
+  flex-shrink: 0;
+}
+
 .sanfona details[open] .sanfona__seta {
   transform: rotate(180deg);
 }
@@ -2122,6 +2126,13 @@ body::before {
   gap: var(--espaco-4);
 }
 
+.tutorial--destaque {
+  padding: var(--espaco-4);
+  border: 2px solid var(--lua);
+  border-radius: var(--raio-md);
+  background: var(--veu-alto);
+}
+
 .tutorial details {
   scroll-margin-top: 96px;
 }
@@ -2228,6 +2239,20 @@ body::before {
   display: flex;
   flex-direction: column;
   gap: var(--espaco-2);
+}
+
+.novidade__topicos {
+  margin: var(--espaco-2) 0 0;
+  padding-left: var(--espaco-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-4);
+  list-style: disc;
+}
+
+.novidade__topicos li::marker {
+  color: var(--lua);
+  font-size: 1.5rem;
 }
 
 .novidade__data {

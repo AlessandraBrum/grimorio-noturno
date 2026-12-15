@@ -2,12 +2,23 @@
   {
     "data": "2026-12-15",
     "pt": {
-      "titulo": "Glossário mais direto",
-      "texto": "Ao abrir o Glossário, a leitura automática não lê mais a lista inteira: lê só o termo que você buscar. E os botões \"o que é?\" da carta abrem o Glossário direto no termo."
+      "titulo": "Ajuda para quem ajuda",
+      "texto": "A Ajuda agora começa com um passo a passo para quem ajuda uma pessoa que não enxerga: como ligar o leitor de tela no celular (TalkBack e VoiceOver) e no computador com Windows (NVDA e Narrador), como usar o Grimório com ele e como aumentar a letra."
     },
     "en": {
-      "titulo": "Quicker Glossary",
-      "texto": "Opening the Glossary no longer reads the whole list aloud: automatic reading only reads the term you search for. The \"what is it?\" buttons on a card now open the Glossary right on that term."
+      "titulo": "Help for helpers",
+      "texto": "Help now starts with a step-by-step guide for anyone helping a person who cannot see: how to turn on the screen reader on a phone (TalkBack and VoiceOver) and on a Windows computer (NVDA and Narrator), how to use Grimório with it, and how to make the text bigger."
+    }
+  },
+  {
+    "data": "2026-12-15",
+    "pt": {
+      "titulo": "Correção no Glossário",
+      "texto": "Antes, ao abrir o Glossário com a leitura automática ligada, o app lia a lista inteira. Agora ele lê só a palavra que você buscar. E na tela da carta, em \"Termos desta carta\", os botões como \"Voar: o que é?\" abrem o Glossário direto na explicação daquela palavra."
+    },
+    "en": {
+      "titulo": "Glossary fix",
+      "texto": "Before, opening the Glossary with automatic reading on read the whole list aloud. Now it only reads the word you search for. And on the card screen, under \"Terms on this card\", buttons like \"Flying: what is it?\" open the Glossary right on that word's explanation."
     }
   },
   {
