@@ -1599,9 +1599,14 @@ body::before {
 
 .rodape__separador {
   display: inline-block;
+  width: 0.85em;
+  height: 0.85em;
   margin-inline: 0.6em;
-  color: var(--tinta);
-  font-weight: 700;
+  vertical-align: -0.08em;
+  fill: none;
+  stroke: var(--tinta);
+  stroke-width: 2.8;
+  stroke-linejoin: round;
 }
 
 .rodape__versao code {
