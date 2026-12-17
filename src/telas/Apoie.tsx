@@ -4,6 +4,7 @@ import { usePreferencias } from '../contexto/usePreferencias'
 
 const LIVEPIX = 'https://livepix.gg/brumphomet'
 const STREAMLABS = 'https://streamlabs.com/brumphomet/tip'
+const LINKEDIN = 'https://linkedin.com/in/AlessandraBrum'
 
 export function Apoie() {
   const { t } = usePreferencias()
@@ -20,7 +21,11 @@ export function Apoie() {
 
       <section className="cartao" aria-labelledby="apoie-como">
         <h2 id="apoie-como" className="titulo-secao">{a.porque}</h2>
-        <p>{a.texto}</p>
+        <p>
+          {a.textoAntes}
+          <LinkExterno href={LINKEDIN} texto={a.textoLink} aviso={a.linkedin} />
+          {a.textoDepois}
+        </p>
       </section>
 
       <section className="cartao" aria-labelledby="apoie-brasil">

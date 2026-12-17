@@ -10,7 +10,10 @@ const pt = {
     titulo: 'Apoie o Grimório',
     apoio: 'O Grimório Noturno é gratuito, e as doações são opcionais.',
     porque: 'Para que serve o apoio',
-    texto: 'Cada apoio incentiva o desenvolvimento dos meus aplicativos e meus estudos em tecnologia para melhorar a qualidade dos meus aplicativos para toda a comunidade.',
+    textoAntes: 'Cada apoio incentiva o desenvolvimento dos meus aplicativos e ',
+    textoLink: 'meus estudos em tecnologia',
+    textoDepois: ' para melhorar a qualidade dos meus aplicativos para toda a comunidade.',
+    linkedin: '(LinkedIn, abre em nova aba)',
     brasil: {
       titulo: 'Doações do Brasil',
       texto: 'Pelo LivePix, com PIX. Você pode me mandar um recadinho junto com a doação.',
@@ -463,7 +466,10 @@ const en: Textos = {
     titulo: 'Support Grimório',
     apoio: 'Grimório Noturno is free, and donations are optional.',
     porque: 'What your support does',
-    texto: 'Every contribution supports the development of my apps and my studies in technology to improve the quality of my apps for the whole community.',
+    textoAntes: 'Every contribution supports the development of my apps and ',
+    textoLink: 'my studies in technology',
+    textoDepois: ' to improve the quality of my apps for the whole community.',
+    linkedin: '(LinkedIn, opens in a new tab)',
     brasil: {
       titulo: 'Donations from Brazil',
       texto: 'Through LivePix, with PIX. You can send me a short message with your donation.',
