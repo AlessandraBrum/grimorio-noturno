@@ -12,6 +12,7 @@ import { Contato, type ContextoContato } from './telas/Contato'
 import { useTela } from './navegacao'
 import { carregarCatalogo } from './reconhecimento/catalogo'
 import { Ajuda } from './telas/Ajuda'
+import { Apoie } from './telas/Apoie'
 import { Buscar, type EstadoBusca } from './telas/Buscar'
 import { Camera } from './telas/Camera'
 import { Carta } from './telas/Carta'
@@ -160,6 +161,7 @@ export function App() {
           {telaVisivel === 'ajuda' && <Ajuda />}
           {telaVisivel === 'sobre' && <Sobre />}
           {telaVisivel === 'novidades' && <Novidades />}
+          {telaVisivel === 'apoie' && <Apoie />}
           {telaVisivel === 'camera' && <Camera key={preferencias.idioma} aoAbrir={abrirCarta} aoDigitar={digitarDaCamera} aoReportar={(quadro) => void reportar(c.camera, quadro)} />}
           {telaVisivel === 'contato' && <Contato contexto={contextoContato} />}
         </main>

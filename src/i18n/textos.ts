@@ -3,7 +3,25 @@ const pt = {
   pularParaBusca: 'Pular para a busca',
   assinatura: 'por Luna Softwares',
   abrirAjustes: 'Abrir ajustes',
+  temaParaClaro: 'Mudar para o tema claro',
+  temaParaEscuro: 'Mudar para o tema noturno',
   abrirAjustesComNovidade: 'Abrir ajustes. Há novidades no app',
+  apoie: {
+    titulo: 'Apoie o Grimório',
+    apoio: 'O Grimório Noturno é gratuito, e as doações são opcionais.',
+    porque: 'Para que serve o apoio',
+    texto: 'Cada apoio incentiva o desenvolvimento dos meus aplicativos e meus estudos em tecnologia para melhorar a qualidade dos meus aplicativos para toda a comunidade.',
+    brasil: {
+      titulo: 'Doações do Brasil',
+      texto: 'Pelo LivePix, com PIX. Você pode me mandar um recadinho junto com a doação.',
+      botao: 'Doar via PIX',
+    },
+    exterior: {
+      titulo: 'Doações de outros países',
+      texto: 'Pelo PayPal, na página do Streamlabs. Você também pode me mandar um recadinho junto com a doação.',
+      botao: 'Doar via PayPal',
+    },
+  },
   novidades: {
     titulo: 'Novidades',
     apoio: 'O que mudou no Grimório Noturno, da melhoria mais nova para a mais antiga.',
@@ -32,6 +50,7 @@ const pt = {
     camera: 'Câmera',
     contato: 'Contato',
     novidades: 'Novidades',
+    apoie: 'Apoie',
   },
   buscar: {
     titulo: 'Qual carta você quer entender?',
@@ -263,6 +282,15 @@ const pt = {
             'Se a instalação não abrir sozinha, aparecem os passos para o seu aparelho. Siga esses passos.',
           ],
         },
+        {
+          id: 'apoiar',
+          titulo: 'Apoiar o Grimório',
+          passos: [
+            'Toque em “Abrir ajustes”, o botão de três linhas no canto de cima, à direita, e depois em “Apoie”. O link “Apoie” também fica no rodapé de todas as páginas.',
+            'Na página Apoie, toque em “Doar via PIX” se você está no Brasil, ou em “Doar via PayPal” se está em outro país. O site abre em uma nova aba.',
+            'No LivePix, escreva seu nome, um recadinho ou grave um áudio, e o valor, a partir de R$ 1,00. Depois toque em “Continuar” e pague com PIX. Pelo PayPal, a doação é feita na página do Streamlabs.',
+          ],
+        },
       ] as Array<{ id: string; titulo: string; passos: string[] }>,
     },
     acessibilidade: {
@@ -428,7 +456,25 @@ const en: Textos = {
   pularParaBusca: 'Skip to search',
   assinatura: 'by Luna Softwares',
   abrirAjustes: 'Open settings',
+  temaParaClaro: 'Switch to light theme',
+  temaParaEscuro: 'Switch to night theme',
   abrirAjustesComNovidade: "Open settings. There's something new in the app",
+  apoie: {
+    titulo: 'Support Grimório',
+    apoio: 'Grimório Noturno is free, and donations are optional.',
+    porque: 'What your support does',
+    texto: 'Every contribution supports the development of my apps and my studies in technology to improve the quality of my apps for the whole community.',
+    brasil: {
+      titulo: 'Donations from Brazil',
+      texto: 'Through LivePix, with PIX. You can send me a short message with your donation.',
+      botao: 'Donate via PIX',
+    },
+    exterior: {
+      titulo: 'Donations from other countries',
+      texto: 'Through PayPal, on the Streamlabs page. You can also send me a short message with your donation.',
+      botao: 'Donate via PayPal',
+    },
+  },
   novidades: {
     titulo: "What's new",
     apoio: 'What changed in Grimório Noturno, from the newest improvement to the oldest.',
@@ -457,6 +503,7 @@ const en: Textos = {
     camera: 'Camera',
     contato: 'Contact',
     novidades: "What's new",
+    apoie: 'Support',
   },
   buscar: {
     titulo: 'Which card do you want to understand?',
@@ -686,6 +733,15 @@ const en: Textos = {
             'Tap “Open settings”, the three-line button in the top right corner.',
             'Tap “Install Grimório”, the first button in the menu.',
             'If the install prompt does not open by itself, the steps for your device show up. Follow those steps.',
+          ],
+        },
+        {
+          id: 'apoiar',
+          titulo: 'Support Grimório',
+          passos: [
+            'Tap “Open settings”, the three-line button in the top right corner, then tap “Support”. The “Support” link is also in the footer of every page.',
+            'On the Support page, tap “Donate via PayPal” if you are outside Brazil, or “Donate via PIX” if you are in Brazil. The website opens in a new tab.',
+            'On the Streamlabs page, choose the amount, type your name and a short message, then tap “Donate” and pay with PayPal. On LivePix, payment is made with PIX.',
           ],
         },
       ] as Array<{ id: string; titulo: string; passos: string[] }>,

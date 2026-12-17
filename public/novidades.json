@@ -1,5 +1,16 @@
 [
   {
+    "data": "2026-12-17",
+    "pt": {
+      "titulo": "Página Apoie",
+      "texto": "Agora o Grimório tem uma página Apoie, para quem quiser incentivar o desenvolvimento do app com uma doação: pelo LivePix, com PIX, no Brasil, ou pelo PayPal, em outros países. Ela fica no menu Ajustes e no rodapé, e a Ajuda ganhou um passo a passo de como apoiar."
+    },
+    "en": {
+      "titulo": "Support page",
+      "texto": "Grimório now has a Support page for anyone who wants to encourage the app's development with a donation: through LivePix, with PIX, in Brazil, or through PayPal, in other countries. It is in the Settings menu and in the footer, and Help has a new step-by-step guide on how to support."
+    }
+  },
+  {
     "data": "2026-12-15",
     "pt": {
       "titulo": "Ajuda para quem ajuda",
@@ -53,7 +64,8 @@
       "titulo": "Glossary read aloud",
       "texto": "The glossary now has the same player as the card screen, with speed, play and pause. Each word has a button to hear just that word. With automatic reading on, search results are read aloud."
     }
-  },  {
+  },
+  {
     "data": "2026-12-05",
     "pt": {
       "titulo": "Glossário maior, com abas",

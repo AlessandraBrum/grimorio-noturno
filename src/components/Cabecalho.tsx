@@ -13,7 +13,10 @@ interface Props {
 }
 
 export function Cabecalho({ tela, ajustesAbertos, aoAbrirAjustes, botaoAjustesRef }: Props) {
-  const { t } = usePreferencias()
+  const { t, preferencias, mudar } = usePreferencias()
+  const temaAtual = preferencias.tema === 'sistema'
+    ? (window.matchMedia('(prefers-color-scheme: light)').matches ? 'claro' : 'escuro')
+    : preferencias.tema
   const { temNova } = useNovidades()
   const telaInicial = tela === 'buscar'
   const voltar =
@@ -31,13 +34,13 @@ export function Cabecalho({ tela, ajustesAbertos, aoAbrirAjustes, botaoAjustesRe
   return (
     <header className="cabecalho">
       <div className="limite cabecalho__linha">
-        <div className={telaInicial ? 'marca' : 'marca marca--so-desktop'}>
+        <a href="#buscar" className={telaInicial ? 'marca' : 'marca marca--so-desktop'} aria-current={telaInicial ? 'page' : undefined}>
           <img src="/favicon.svg?v=2" alt="" width={40} height={40} />
           <div>
             <p className="marca__nome">Grimório Noturno</p>
             <p className="marca__assinatura">{t.assinatura}</p>
           </div>
-        </div>
+        </a>
         {!telaInicial && (
           <div className="cabecalho__celular">
             {voltar && (
@@ -49,23 +52,33 @@ export function Cabecalho({ tela, ajustesAbertos, aoAbrirAjustes, botaoAjustesRe
           </div>
         )}
         <Navegacao tela={tela} />
-        <button
-          ref={botaoAjustesRef}
-          type="button"
-          className="botao-icone"
-          aria-expanded={ajustesAbertos}
-          aria-controls="painel-ajustes"
-          aria-label={temNova ? t.abrirAjustesComNovidade : t.abrirAjustes}
-          onClick={aoAbrirAjustes}
-        >
-          <span className="botao-icone__marca">
-            <Icone nome="menu" />
-            {temNova && <span className="ponto-novidade" aria-hidden="true" />}
-          </span>
-          <span className="botao-icone__rotulo" aria-hidden="true">
-            {t.ajustes}
-          </span>
-        </button>
+        <div className="cabecalho__acoes">
+          <button
+            type="button"
+            className="botao-icone botao-tema"
+            aria-label={temaAtual === 'escuro' ? t.temaParaClaro : t.temaParaEscuro}
+            onClick={() => mudar('tema', temaAtual === 'escuro' ? 'claro' : 'escuro')}
+          >
+            <Icone nome={temaAtual === 'escuro' ? 'sol' : 'luaContorno'} />
+          </button>
+          <button
+            ref={botaoAjustesRef}
+            type="button"
+            className="botao-icone"
+            aria-expanded={ajustesAbertos}
+            aria-controls="painel-ajustes"
+            aria-label={temNova ? t.abrirAjustesComNovidade : t.abrirAjustes}
+            onClick={aoAbrirAjustes}
+          >
+            <span className="botao-icone__marca">
+              <Icone nome="menu" />
+              {temNova && <span className="ponto-novidade" aria-hidden="true" />}
+            </span>
+            <span className="botao-icone__rotulo" aria-hidden="true">
+              {t.ajustes}
+            </span>
+          </button>
+        </div>
       </div>
     </header>
   )

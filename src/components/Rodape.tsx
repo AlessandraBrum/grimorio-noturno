@@ -8,7 +8,14 @@ export function Rodape() {
     <footer className="rodape">
       <div className="limite rodape__conteudo">
         <p>
-          {t.rodape.luna} <a href="#sobre">{t.abas.sobre}</a> · <a href="#contato">{t.abas.contato}</a>
+          {t.rodape.luna}
+          <span className="rodape__links">
+            <a href="#sobre">{t.abas.sobre}</a>
+            <span className="rodape__separador" aria-hidden="true">|</span>
+            <a href="#apoie">{t.abas.apoie}</a>
+            <span className="rodape__separador" aria-hidden="true">|</span>
+            <a href="#contato">{t.abas.contato}</a>
+          </span>
         </p>
         <p><NomeDoJogo texto={t.rodape.aviso} /></p>
         <p className="rodape__versao">

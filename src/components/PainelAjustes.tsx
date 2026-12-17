@@ -62,9 +62,9 @@ export function PainelAjustes({ aoFechar }: { aoFechar: () => void }) {
             nome="tema"
             valor={preferencias.tema}
             opcoes={[
-              { valor: 'escuro', rotulo: t.ajustesPainel.temas.escuro },
-              { valor: 'claro', rotulo: t.ajustesPainel.temas.claro },
-              { valor: 'sistema', rotulo: t.ajustesPainel.temas.sistema },
+              { valor: 'escuro', rotulo: t.ajustesPainel.temas.escuro, icone: 'luaContorno' },
+              { valor: 'claro', rotulo: t.ajustesPainel.temas.claro, icone: 'sol' },
+              { valor: 'sistema', rotulo: t.ajustesPainel.temas.sistema, icone: 'aparelho' },
             ]}
             aoMudar={(tema) => mudar('tema', tema)}
           />
@@ -101,6 +101,7 @@ export function PainelAjustes({ aoFechar }: { aoFechar: () => void }) {
                 </a>
               </li>
               <li><a className="botao-secundario" href="#sobre" onClick={aoFechar}>{t.abas.sobre}</a></li>
+              <li><a className="botao-secundario" href="#apoie" onClick={aoFechar}>{t.abas.apoie}</a></li>
               <li><a className="botao-secundario" href="#contato" onClick={aoFechar}>{t.abas.contato}</a></li>
             </ul>
           </nav>

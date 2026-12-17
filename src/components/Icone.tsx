@@ -19,6 +19,9 @@ const CAMINHOS = {
   baixo: <path d="M6 9l6 6 6-6" />,
   cima: <><path d="M12 19V5" /><path d="M5 12l7-7 7 7" /></>,
   check: <path d="M5 12l5 5 9-10" />,
+  sol: <><circle cx="12" cy="12" r="4" /><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4" /></>,
+  luaContorno: <path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z" />,
+  aparelho: <><rect x="6.5" y="2.5" width="11" height="19" rx="2.5" /><path d="M11 18.5h2" /></>,
   transformar: <><path d="M19.5 10A8 8 0 0 0 5.2 7.2" /><path d="M4.5 3.5v4h4" /><path d="M4.5 14a8 8 0 0 0 14.3 2.8" /><path d="M19.5 20.5v-4h-4" /></>,
 }
 
