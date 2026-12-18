@@ -34,6 +34,7 @@ export function CartaoAutora({ idTitulo = 'sobre-autora' }: { idTitulo?: string 
       <h2 id={idTitulo} className="titulo-secao">{s.autora}</h2>
       <p>
         <LinkExterno href={PORTFOLIO} texto={s.autoraNome} aviso={s.novaAba} />
+        <span translate="no">, </span>
         {s.autoraTexto}
       </p>
       <ul className="redes-autora" aria-label={s.redes}>

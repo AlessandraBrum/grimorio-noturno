@@ -1,6 +1,7 @@
 import { useEffect, useState, type ReactNode } from 'react'
 import { TEXTOS } from '../i18n/textos'
 import type { Card } from '../types/card'
+import { useTradutorDoNavegador } from '../hooks/useTradutorDoNavegador'
 import { apagarTudo, gravar, ler, lerLista } from './armazenamento'
 import { Contexto, MAXIMO_RECENTES, PADRAO, TAMANHOS_EM_REM, type Preferencias } from './usePreferencias'
 
@@ -15,9 +16,14 @@ export function PreferenciasProvider({ children }: { children: ReactNode }) {
   })
   const [recentes, setRecentes] = useState<Card[]>(() => lerLista<Card>('recentes'))
 
+  const idiomaDoTradutor = useTradutorDoNavegador()
+
+  useEffect(() => {
+    if (!idiomaDoTradutor) document.documentElement.lang = preferencias.idioma === 'pt' ? 'pt-BR' : 'en'
+  }, [preferencias.idioma, idiomaDoTradutor])
+
   useEffect(() => {
     const raiz = document.documentElement
-    raiz.lang = preferencias.idioma === 'pt' ? 'pt-BR' : 'en'
     raiz.dataset.theme = preferencias.tema === 'sistema' ? temaDoSistema() : preferencias.tema
     raiz.dataset.movimento = preferencias.animacoes ? 'ligado' : 'desligado'
     raiz.dataset.espacamento = preferencias.espacamento

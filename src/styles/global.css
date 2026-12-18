@@ -1237,6 +1237,11 @@ body::before {
   border: 1px solid var(--borda);
 }
 
+
+.player__aviso {
+  margin-top: var(--espaco-2);
+}
+
 [data-theme="claro"] .player {
   background: var(--veu);
 }
@@ -1593,8 +1598,12 @@ body::before {
 }
 
 .rodape__links {
-  display: block;
-  margin-top: var(--espaco-2);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  margin: calc(var(--espaco-2) - var(--espaco-3)) 0 0;
+  padding: 0;
+  list-style: none;
 }
 
 .rodape__separador {

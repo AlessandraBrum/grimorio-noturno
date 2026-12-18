@@ -37,7 +37,7 @@ export function Cabecalho({ tela, ajustesAbertos, aoAbrirAjustes, botaoAjustesRe
         <a href="#buscar" className={telaInicial ? 'marca' : 'marca marca--so-desktop'} aria-current={telaInicial ? 'page' : undefined}>
           <img src="/favicon.svg?v=2" alt="" width={40} height={40} />
           <div>
-            <p className="marca__nome">Grimório Noturno</p>
+            <p className="marca__nome" translate="no">Grimório Noturno</p>
             <p className="marca__assinatura">{t.assinatura}</p>
           </div>
         </a>

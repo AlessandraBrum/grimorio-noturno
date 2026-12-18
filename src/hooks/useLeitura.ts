@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { usePreferencias } from '../contexto/usePreferencias'
+import { idiomaDoTradutor } from './useTradutorDoNavegador'
 
 export type EstadoLeitura = 'parado' | 'lendo' | 'pausado'
 
@@ -21,6 +22,26 @@ function dividirEmTrechos(texto: string): Trecho[] {
   return trechos
 }
 
+const ESPERA_DO_TRADUTOR_MS = 2500
+const VELOCIDADE_MAXIMA_VOZ_ONLINE = 2
+
+function vozPara(idioma: string) {
+  const base = idioma.toLowerCase().split('-')[0]
+  const vozes = window.speechSynthesis.getVoices().filter((voz) => voz.lang.toLowerCase().split('-')[0] === base)
+  return vozes.find((voz) => voz.localService) ?? vozes[0] ?? null
+}
+
+async function textoTraduzido(fonte: HTMLElement, original: string, continuar: () => boolean) {
+  const inicio = Date.now()
+  while (Date.now() - inicio < ESPERA_DO_TRADUTOR_MS) {
+    if (!continuar()) return null
+    const texto = fonte.textContent?.trim() ?? ''
+    if (fonte.querySelector('font') && texto && texto !== original.trim()) return texto
+    await new Promise((resolver) => setTimeout(resolver, 100))
+  }
+  return null
+}
+
 function limitar(velocidade: number) {
   if (!Number.isFinite(velocidade)) return 1
   return Math.min(VELOCIDADE_MAXIMA, Math.max(VELOCIDADE_MINIMA, velocidade))
@@ -31,9 +52,11 @@ export function useLeitura() {
   const { preferencias, mudar } = usePreferencias()
   const velocidade = limitar(preferencias.velocidade)
   const [estado, setEstado] = useState<EstadoLeitura>('parado')
+  const [vozOnline, setVozOnline] = useState(false)
 
   const textoRef = useRef('')
   const idiomaRef = useRef('')
+  const vozRef = useRef<SpeechSynthesisVoice | null>(null)
   const posicaoRef = useRef(0)
   const geracaoRef = useRef(0)
   const velocidadeRef = useRef(velocidade)
@@ -74,7 +97,10 @@ export function useLeitura() {
     trechos.forEach((trecho, indice) => {
       const fala = new SpeechSynthesisUtterance(trecho.texto)
       fala.lang = idiomaRef.current
-      fala.rate = velocidadeRef.current
+      if (vozRef.current) fala.voice = vozRef.current
+      fala.rate = vozRef.current && !vozRef.current.localService
+        ? Math.min(velocidadeRef.current, VELOCIDADE_MAXIMA_VOZ_ONLINE)
+        : velocidadeRef.current
       fala.onstart = () => {
         if (geracao === geracaoRef.current) posicaoRef.current = trecho.inicio
       }
@@ -99,12 +125,28 @@ export function useLeitura() {
     mudarEstado('lendo')
   }
 
-  function ler(texto: string, idioma: string) {
-    if (!disponivel) return
+  function comecar(texto: string, idioma: string, voz: SpeechSynthesisVoice | null) {
     textoRef.current = texto
     idiomaRef.current = idioma
+    vozRef.current = voz
+    setVozOnline(Boolean(voz && !voz.localService))
     posicaoRef.current = 0
     falarAPartirDe(0)
+  }
+
+  function ler(texto: string, idioma: string, fonte?: HTMLElement | null) {
+    if (!disponivel) return
+    const idiomaTraduzido = idiomaDoTradutor()
+    const mesmoIdioma = idiomaTraduzido.split('-')[0].toLowerCase() === idioma.split('-')[0].toLowerCase()
+    if (!idiomaTraduzido || mesmoIdioma || !fonte) return comecar(texto, idioma, null)
+    const geracao = ++geracaoRef.current
+    window.speechSynthesis.cancel()
+    void textoTraduzido(fonte, texto, () => geracao === geracaoRef.current).then((traduzido) => {
+      if (geracao !== geracaoRef.current) return
+      const idiomaAgora = idiomaDoTradutor()
+      if (traduzido && idiomaAgora) comecar(traduzido, idiomaAgora, vozPara(idiomaAgora))
+      else comecar(texto, idioma, null)
+    })
   }
 
   function pausar() {
@@ -134,7 +176,9 @@ export function useLeitura() {
     if (disponivel && estadoRef.current === 'lendo') falarAPartirDe(posicaoRef.current)
   }
 
-  return { disponivel, estado, velocidade, setVelocidade, ler, pausar, continuar, parar }
+  const vozLimitada = vozOnline && velocidade > VELOCIDADE_MAXIMA_VOZ_ONLINE
+
+  return { disponivel, estado, velocidade, vozLimitada, setVelocidade, ler, pausar, continuar, parar }
 }
 
 export type Leitura = ReturnType<typeof useLeitura>

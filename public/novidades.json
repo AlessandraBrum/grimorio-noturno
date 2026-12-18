@@ -1,5 +1,16 @@
 [
   {
+    "data": "2026-12-18",
+    "pt": {
+      "titulo": "Voz no idioma do tradutor",
+      "texto": "Com o tradutor automático do navegador ligado, a carta é lida no idioma escolhido nele. Ao desligar o tradutor, a voz volta ao idioma do app."
+    },
+    "en": {
+      "titulo": "Voice in the translator's language",
+      "texto": "With the browser's automatic translator on, the card is read in the language chosen there. Turn the translator off and the voice goes back to the app's language."
+    }
+  },
+  {
     "data": "2026-12-17",
     "pt": {
       "titulo": "Página Apoie",
