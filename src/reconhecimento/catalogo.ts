@@ -92,14 +92,20 @@ async function obterNomes() {
   }
 }
 
-async function obterNomesEmPortugues(): Promise<Record<string, string>> {
-  try {
-    const resposta = await fetch(`${import.meta.env.BASE_URL}cartas/nomes-pt.json`)
-    if (!resposta.ok) return {}
-    return await resposta.json()
-  } catch {
+let nomesEmPortugues: Promise<Record<string, string>> | null = null
+
+async function baixarNomesEmPortugues(): Promise<Record<string, string>> {
+  const resposta = await fetch(`${import.meta.env.BASE_URL}cartas/nomes-pt.json`)
+  if (!resposta.ok) throw new Error()
+  return resposta.json()
+}
+
+export function obterNomesEmPortugues(): Promise<Record<string, string>> {
+  nomesEmPortugues ??= baixarNomesEmPortugues().catch(() => {
+    nomesEmPortugues = null
     return {}
-  }
+  })
+  return nomesEmPortugues
 }
 
 function indexar(nomesCompletos: string[], emPortugues: Record<string, string>): Catalogo {

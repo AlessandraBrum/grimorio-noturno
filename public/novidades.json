@@ -2,6 +2,17 @@
   {
     "data": "2026-12-18",
     "pt": {
+      "titulo": "Sugestões com nomes em português",
+      "texto": "Ao digitar o nome de uma carta, as sugestões agora trazem também os nomes em português, como Liliana, Curandeira Herege. Acentos não fazem falta."
+    },
+    "en": {
+      "titulo": "Suggestions with Portuguese names",
+      "texto": "When you type a card's name, the suggestions now include Portuguese names too, like Liliana, Curandeira Herege. Accents are optional."
+    }
+  },
+  {
+    "data": "2026-12-18",
+    "pt": {
       "titulo": "Voz no idioma do tradutor",
       "texto": "Com o tradutor automático do navegador ligado, a carta é lida no idioma escolhido nele. Ao desligar o tradutor, a voz volta ao idioma do app."
     },

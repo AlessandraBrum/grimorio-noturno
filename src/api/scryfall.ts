@@ -1,4 +1,5 @@
 import type { Card, FaceDaCarta, Idioma } from '../types/card'
+import { obterNomesEmPortugues } from '../reconhecimento/catalogo'
 
 const BASE = 'https://api.scryfall.com'
 const INTERVALO_MINIMO_MS = 100
@@ -174,13 +175,77 @@ function semTextoImpresso(carta: Card): Card {
   }
 }
 
-export async function sugerirNomes(texto: string, sinal?: AbortSignal): Promise<string[]> {
+const LIMITE_DE_SUGESTOES = 8
+
+function palavrasDe(texto: string) {
+  return texto
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .split(/[^\p{L}\p{N}]+/u)
+    .filter(Boolean)
+}
+
+let nomesEmPortuguesIndexados: Promise<Array<{ nome: string; palavras: string[] }>> | null = null
+
+function indexarNomesEmPortugues() {
+  nomesEmPortuguesIndexados ??= obterNomesEmPortugues().then((nomes) => {
+    const lista = Object.keys(nomes).map((nome) => ({ nome, palavras: palavrasDe(nome) }))
+    if (!lista.length) nomesEmPortuguesIndexados = null
+    return lista
+  })
+  return nomesEmPortuguesIndexados
+}
+
+function posicaoDoNome(digitadas: string[], palavras: string[]) {
+  if (digitadas.every((digitada, indice) => indice < digitadas.length - 1 ? palavras[indice] === digitada : palavras[indice]?.startsWith(digitada))) return 0
+  if (digitadas.every((digitada) => palavras.some((palavra) => palavra.startsWith(digitada)))) return 1
+  return -1
+}
+
+async function sugerirEmPortugues(texto: string) {
+  const digitadas = palavrasDe(texto)
+  if (!digitadas.length) return []
+  const lista = await indexarNomesEmPortugues()
+  const achados: Array<{ nome: string; posicao: number }> = []
+  for (const { nome, palavras } of lista) {
+    const posicao = posicaoDoNome(digitadas, palavras)
+    if (posicao >= 0) achados.push({ nome, posicao })
+  }
+  return achados
+}
+
+export async function sugerirNomes(texto: string, idioma: Idioma, sinal?: AbortSignal): Promise<string[]> {
   if (texto.trim().length < 2) return []
-  const resultado = await pedir<ListaScryfall<string>>(
-    `/cards/autocomplete?q=${encodeURIComponent(texto)}`,
-    sinal,
-  )
-  return resultado.data.slice(0, 8)
+  const [emIngles, emPortugues] = await Promise.allSettled([
+    pedir<ListaScryfall<string>>(`/cards/autocomplete?q=${encodeURIComponent(texto)}`, sinal),
+    sugerirEmPortugues(texto),
+  ])
+  sinal?.throwIfAborted()
+  if (emIngles.status === 'rejected' && emPortugues.status === 'rejected') throw emIngles.reason
+  const digitadas = palavrasDe(texto)
+  const ingles = emIngles.status === 'fulfilled'
+    ? emIngles.value.data.map((nome) => {
+        const posicao = posicaoDoNome(digitadas, palavrasDe(nome))
+        return { nome, posicao: posicao < 0 ? 2 : posicao, idioma: 'en' as Idioma }
+      })
+    : []
+  const portugues = emPortugues.status === 'fulfilled'
+    ? emPortugues.value.map((achado) => ({ ...achado, idioma: 'pt' as Idioma }))
+    : []
+  const todos = idioma === 'pt' ? [...portugues, ...ingles] : [...ingles, ...portugues]
+  const vistos = new Set<string>()
+  return todos
+    .map((achado, ordem) => ({ ...achado, ordem }))
+    .sort((a, b) => a.posicao - b.posicao || a.ordem - b.ordem)
+    .filter(({ nome }) => {
+      const chave = nome.toLowerCase()
+      if (vistos.has(chave)) return false
+      vistos.add(chave)
+      return true
+    })
+    .slice(0, LIMITE_DE_SUGESTOES)
+    .map(({ nome }) => nome)
 }
 
 const cartasPorIdioma = new Map<string, Card>()
@@ -192,7 +257,7 @@ export async function buscarCarta(nome: string, idioma: Idioma): Promise<Card> {
   if (guardada) return comFaceInicial(guardada, nome)
   const dados = cartasIdentificadas.get(chave)
     ?? (idioma === 'pt' ? await buscarNomeExato(nome, idioma) : undefined)
-    ?? await pedir<CartaScryfall>('/cards/named?exact=' + encodeURIComponent(nome.trim()))
+    ?? await buscarPeloNomeEmQualquerIdioma(nome)
   const original = converter(dados)
   if (dados.lang === idioma && (idioma === 'en' || temTextoEmPortugues(original))) {
     cartasPorIdioma.set(chave, original)
@@ -208,6 +273,17 @@ export async function buscarCarta(nome: string, idioma: Idioma): Promise<Card> {
     return comFaceInicial(resultado, nome)
   } catch {
     return comFaceInicial(emIngles, nome)
+  }
+}
+
+async function buscarPeloNomeEmQualquerIdioma(nome: string) {
+  try {
+    return await pedir<CartaScryfall>('/cards/named?exact=' + encodeURIComponent(nome.trim()))
+  } catch (erro) {
+    if (!(erro instanceof CartaNaoEncontrada)) throw erro
+    const emIngles = (await obterNomesEmPortugues())[nome.trim()]
+    if (!emIngles) throw erro
+    return pedir<CartaScryfall>('/cards/named?exact=' + encodeURIComponent(emIngles))
   }
 }
 
@@ -418,7 +494,7 @@ export async function identificarCandidatos(textos: string[], idioma: Idioma, or
 
   if (origem === 'voz' && nomes.length > 0 && nomes.length < 3) {
     try {
-      ;(await sugerirNomes(nomes[0].split(' ')[0])).forEach((nome) => {
+      ;(await sugerirNomes(nomes[0].split(' ')[0], idioma)).forEach((nome) => {
         if (nomes.length < 3) guardar(nome)
       })
     } catch {

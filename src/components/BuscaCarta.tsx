@@ -6,7 +6,7 @@ import { Icone } from './Icone'
 const ESPERA_DIGITACAO_MS = 300
 
 export function BuscaCarta({ aoEscolher }: { aoEscolher: (nome: string) => void }) {
-  const { t } = usePreferencias()
+  const { t, preferencias } = usePreferencias()
   const id = useId()
   const [texto, setTexto] = useState('')
   const [sugestoes, setSugestoes] = useState<string[]>([])
@@ -17,7 +17,7 @@ export function BuscaCarta({ aoEscolher }: { aoEscolher: (nome: string) => void 
     if (texto.trim().length < 2) return
     const controle = new AbortController()
     const espera = setTimeout(() => {
-      sugerirNomes(texto, controle.signal)
+      sugerirNomes(texto, preferencias.idioma, controle.signal)
         .then((nomes) => {
           if (controle.signal.aborted) return
           setSugestoes(nomes)
@@ -32,7 +32,7 @@ export function BuscaCarta({ aoEscolher }: { aoEscolher: (nome: string) => void 
       clearTimeout(espera)
       controle.abort()
     }
-  }, [texto])
+  }, [texto, preferencias.idioma])
 
   function alterarTexto(valor: string) {
     setTexto(valor)
