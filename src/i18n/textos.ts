@@ -438,7 +438,6 @@ const pt = {
   },
   ajustesPainel: {
     idioma: 'Idioma do app',
-    abrirParaTraduzir: 'Abrir no navegador para usar o tradutor automático do navegador',
     tema: 'Tema',
     temas: { escuro: 'Noturno', claro: 'Claro', sistema: 'Sistema' },
     animacoes: 'Animações',
@@ -898,7 +897,6 @@ const en: Textos = {
   },
   ajustesPainel: {
     idioma: 'App language',
-    abrirParaTraduzir: 'Open in the browser to use the browser’s automatic translator',
     tema: 'Theme',
     temas: { escuro: 'Night', claro: 'Light', sistema: 'System' },
     animacoes: 'Animations',

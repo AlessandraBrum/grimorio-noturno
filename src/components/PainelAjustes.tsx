@@ -1,6 +1,5 @@
 import { useEffect, useRef } from 'react'
 import { usePreferencias, type Tema } from '../contexto/usePreferencias'
-import { useInstalacao } from '../hooks/useInstalacao'
 import { useNovidades } from '../hooks/useNovidades'
 import type { Idioma } from '../types/card'
 import { Icone } from './Icone'
@@ -12,7 +11,6 @@ export function PainelAjustes({ aoFechar }: { aoFechar: () => void }) {
   const { t, preferencias, mudar } = usePreferencias()
   const botaoFecharRef = useRef<HTMLButtonElement>(null)
   const { temNova } = useNovidades()
-  const { instalado, android, abrirNoChrome } = useInstalacao()
 
   useEffect(() => {
     botaoFecharRef.current?.focus()
@@ -58,12 +56,6 @@ export function PainelAjustes({ aoFechar }: { aoFechar: () => void }) {
             ]}
             aoMudar={(idioma) => mudar('idioma', idioma)}
           />
-
-          {instalado && android && (
-            <button type="button" className="botao-secundario" onClick={abrirNoChrome}>
-              {t.ajustesPainel.abrirParaTraduzir}
-            </button>
-          )}
 
           <Opcoes<Tema>
             legenda={t.ajustesPainel.tema}
