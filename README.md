@@ -4,7 +4,7 @@ Um app gratuito que ajuda a entender cartas de *Magic: The Gathering* na hora, n
 
 Você digita o nome da carta e o app mostra a imagem original, explica o custo de mana em palavras ("3 genéricos e 2 brancos") e lê tudo em voz alta. As palavras do jogo, como "Voar" e "Atropelar", têm explicações curtas no glossário.
 
-Acesse no [link oficial do Grimório Nnturno](https://grimorionoturno.lunasoftwares.com).
+Acesse no [link oficial do Grimório Noturno](https://grimorionoturno.lunasoftwares.com).
 
 <p align="center">
   <img src="docs/preview-inicio-celular.webp" alt="Tela inicial do Grimório Noturno no celular" width="300">
@@ -47,31 +47,36 @@ A câmera lê a carta no próprio aparelho, e a imagem não é enviada a nenhum 
 
 | O quê | Para que serve aqui |
 | --- | --- |
-| HTML, CSS e JavaScript | A base de tudo o que aparece na tela |
+| React | Monta as telas a partir de peças reutilizáveis, como o botão e a barra de abas, escritas em JSX |
 | TypeScript | JavaScript com tipos, que avisa sobre erros antes de o app rodar |
-| React | Monta as telas a partir de peças reutilizáveis, como o botão e a barra de abas |
-| Vite | Roda o app no computador durante o desenvolvimento e gera a versão final |
+| Vite | Roda o app no computador durante o desenvolvimento e gera a versão final, transformando o React (JSX) e o TypeScript em JavaScript que o navegador entende |
+| HTML, CSS e JavaScript | O que o navegador recebe no fim: uma página HTML, o CSS e o JavaScript gerado pelo Vite |
 | CSS com variáveis | Cores, espaçamentos e temas (noturno e claro) num lugar só, sem framework de CSS |
 | Web Speech API | A leitura em voz alta e a busca falando o nome da carta, com os recursos que já vêm no aparelho |
-| PWA (manifesto) | Permite abrir por link ou QR code e, se a pessoa quiser, instalar na tela inicial |
+| PWA (manifesto e service worker) | Permite abrir por link ou QR code e, se a pessoa quiser, instalar na tela inicial. O service worker é simples e não guarda nada |
 | Fontsource | As fontes Atkinson Hyperlegible Next e Cormorant Garamond ficam dentro do app, sem depender do Google Fonts |
 | Oxlint | Revisa o código e aponta erros comuns |
 | Playwright e axe-core | Testes que abrem o app num navegador de verdade e conferem as regras de acessibilidade, até o nível AAA |
 | MediaDevices e Canvas | Abrem a câmera e preparam os quadros para a leitura no próprio aparelho |
 | Tesseract.js e WebAssembly | Leem o nome escrito na carta, no aparelho, em português ou inglês |
-| Base de tipos e custos | Arquivo gerado a partir dos dados gratuitos do Scryfall com o tipo, o custo de mana e o poder/resistência de cada carta, usado para desempatar nomes parecidos |
+| Lista de nomes em português | Arquivo gerado a partir do Scryfall que liga cada nome em português ao nome em inglês. É usado nas sugestões da busca e na câmera |
+| Node.js | Roda os scripts que geram, a partir do Scryfall, os arquivos de dados das cartas e a lista de nomes em português |
+| Python, Opus-MT e CTranslate2 | Script que prepara, de uma vez, o texto adaptado das cartas que nunca saíram em português, com um modelo de tradução aberto e gratuito |
+| GitHub Actions | Roda esse script todo mês e atualiza os textos adaptados das cartas novas |
 | API do Scryfall | Consulta nomes, textos, imagens e o catálogo de nomes das cartas |
 | Resend | Entrega por e-mail as mensagens do formulário de contato |
 | Vercel | Hospeda o site e a função que envia o formulário |
+| Vercel Web Analytics | Conta as visitas sem cookies e sem identificar ninguém |
 
 ### Como o app conversa com o Scryfall
 
 O Scryfall é um site público com os dados de todas as cartas de Magic. O app pede as informações direto à API dele, sem chave de acesso e sem servidor próprio no meio:
 
-- Enquanto a pessoa digita, o app pede sugestões de nomes (`/cards/autocomplete`) e mostra até oito.
-- Quando ela escolhe, procura primeiro a versão da carta em português (`/cards/search` com o nome entre aspas e `lang:pt`). Se a carta nunca saiu em português, usa um texto adaptado que vem dentro do app e avisa na ficha que é uma adaptação. Se nem isso existir, mostra a carta em inglês.
+- Enquanto a pessoa digita, o app junta duas fontes de sugestões: os nomes em inglês vêm do Scryfall (`/cards/autocomplete`), que só sugere em inglês, e os nomes em português vêm da lista que fica dentro do app. Os nomes no idioma do app aparecem primeiro, até oito no total.
+- Quando ela escolhe, o app procura a carta no idioma escolhido no app (`/cards/search` com o nome entre aspas e `lang:pt` ou `lang:en`). Um nome em português digitado com o app em inglês é trocado pelo nome em inglês usando a mesma lista.
+- Se o app está em português e a carta nunca saiu em português, usa um texto adaptado que vem dentro do app e avisa na ficha que é uma adaptação. Esse texto é preparado antes, de uma vez: reaproveita as frases das cartas que já saíram em português, traduz o resto com um modelo aberto e gratuito e corrige os termos de Magic com uma lista de ajustes. O nome da carta continua em inglês. Se nem isso existir, mostra a carta em inglês.
 - Quando o nome vem da câmera ou da voz, aceita pequenos erros de digitação (`/cards/named?fuzzy=`) e, se preciso, procura pelas palavras lidas (`/cards/search` com `lang:` e os termos). Depois compara o que foi lido com os nomes encontrados e só aceita quando a semelhança é alta. Na busca por voz, se dois nomes ficarem parecidos, pede confirmação antes de abrir.
-- O catálogo com todos os nomes de cartas (`/catalog/card-names`) é baixado uma vez, fica guardado por 14 dias no aparelho e é usado para comparar o que o leitor da câmera entendeu. Se o download falhar, o app usa a lista que vem dentro dele. Os nomes em português vêm de um arquivo próprio.
+- O catálogo com todos os nomes de cartas (`/catalog/card-names`) é baixado uma vez, fica guardado por 14 dias no aparelho e é usado para comparar o que o leitor da câmera entendeu. Se o download falhar, o app usa a última lista guardada ou, se não houver, a lista que vem dentro dele. Os nomes em português vêm da lista própria do app.
 - As últimas dez cartas abertas ficam guardadas no aparelho, então reabrir uma delas não precisa consultar o Scryfall de novo. A imagem da carta ainda vem da internet.
 
 Para respeitar as regras do Scryfall, o app espera pelo menos 100 ms entre um pedido e outro, desiste de um pedido que passe de 3,5 s, tenta de novo uma vez e avisa quando está sem internet. As imagens aparecem na versão original, sem cortar nem mudar cores, com o nome do artista.
