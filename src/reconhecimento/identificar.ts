@@ -6,6 +6,7 @@ import { lerCusto, lerQuadro, orientacoes, recortarNome, type Custo, type Quadro
 import { encontrarContornos, type Ponto } from './contorno'
 import { carregarFichas, custoConfere, desempatar, tiposLidos, type Fichas, type Sinais } from './desempate'
 import { encontrarFaixas, endireitar, type Faixa } from './faixas'
+import { carregarPhyrexiano, lerRodape, type NomePeloRodape } from './rodape'
 
 const ALTURA_DO_TEXTO = 76
 const LARGURA_MAXIMA = 1400
@@ -26,6 +27,8 @@ const CONFIANCA_PARA_BUSCAR_ONLINE = 70
 const CONFIANCA_MINIMA = 25
 const CARTA_PEQUENA = 0.12
 const CARTA_TORTA_GRAUS = 8
+const RODAPE_CERTO = 1.2
+const FOLGA_NO_RODAPE = 0.5
 const SO_TIPO = /^\W*((legendary|basic|snow|artifact|creature|enchantment|instant|sorcery|land|planeswalker|battle|kindred|tribal|criatura|artefato|encantamento|magica|feitico|terreno|lendari[oa])\s*)+\W*$/i
 const LINHA_DE_DIREITOS = /wizards\s*of\s*the\s*c|©|\billus\b/i
 const LINHA_DE_TIPO = /^\W*(\w{1,3}\s+)?(legendary\s+|basic\s+|snow\s+|token\s+|world\s+)*(creature|artifact|enchantment|instant|sorcery|land|planeswalker|battle|kindred|tribal|criatura|artefato|encantamento|magica|feitico|terreno|lendari[oa])\b.*[-—]/i
@@ -160,6 +163,7 @@ interface Leitura {
   inicio: number
   inclinacao: number
   catalogo: Awaited<ReturnType<typeof carregarCatalogo>>
+  carta: { quadro: Quadro; orientacoes: Ponto[][] } | null
 }
 
 function precisaConfirmar(nome: string, pontuacao: number, confianca: number) {
@@ -200,6 +204,7 @@ async function lerBarraDoNome(origem: CanvasImageSource, largura: number, altura
   if (!quadro) return { decisao: null, ocupacao: 0 }
   for (const contorno of contornos) {
     const emPe = orientacoes(contorno.cantos).sort((a, b) => a[0].y + a[1].y - b[0].y - b[1].y)
+    leitura.carta ??= { quadro, orientacoes: emPe }
     for (const cantos of emPe) {
       let sinais: Promise<Sinais> | null = null
       leitura.pedirSinais = () => (sinais ??= lerSinais(quadro, cantos))
@@ -234,7 +239,20 @@ async function lerNomes(origem: CanvasImageSource, largura: number, altura: numb
 const buscadosOnline = new Set<string>()
 
 export function prepararIdentificacao() {
-  return Promise.allSettled([carregarCatalogo(), carregarFichas()])
+  return Promise.allSettled([carregarCatalogo(), carregarFichas(), carregarPhyrexiano()])
+}
+
+function nomeClaroNoRodape([primeiro, segundo]: NomePeloRodape[]) {
+  if (!primeiro || primeiro.nota < RODAPE_CERTO) return null
+  return !segundo || primeiro.nota - segundo.nota >= FOLGA_NO_RODAPE ? primeiro.nome : null
+}
+
+async function peloRodape(leitura: Leitura): Promise<CartaIdentificada | null> {
+  if (!leitura.carta) return null
+  const achados = await lerRodape(leitura.carta.quadro, leitura.carta.orientacoes)
+  const nome = nomeClaroNoRodape(achados)
+    ?? nomeClaroNoRodape(achados.filter((achado) => custoConfere(achado.nome, 0, leitura.custoDaCarta, leitura.fichas)))
+  return nome ? { nome, porDesempate: false } : null
 }
 
 export async function identificarCarta(
@@ -256,6 +274,7 @@ export async function identificarCarta(
     inicio: performance.now(),
     inclinacao: 0,
     catalogo,
+    carta: null,
   }
 
   const { decisao: pelaBarra, ocupacao } = await lerBarraDoNome(origem, largura, altura, leitura)
@@ -278,8 +297,8 @@ export async function identificarCarta(
       const { nomes, certeza } = await identificarCandidatos([melhorLeitura.texto], idioma, 'camera')
       if (certeza && nomes[0] && custoConfere(nomes[0], 0, leitura.custoDaCarta, leitura.fichas)) return { nome: nomes[0], porDesempate: false }
     } catch {
-      return null
+      return peloRodape(leitura)
     }
   }
-  return null
+  return peloRodape(leitura)
 }

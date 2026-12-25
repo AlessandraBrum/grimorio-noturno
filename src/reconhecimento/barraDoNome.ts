@@ -17,6 +17,9 @@ const FOLGA_DA_LINHA = 0.3
 const ALTURA_DO_TEXTO = 48
 const TRACO_DEITADO = 3
 const TRACO_EM_PE = 1.3
+const RODAPE = { x0: 0.035, x1: 0.62 }
+const RODAPE_ALTURA = { y0: 0.925, y1: 0.985 }
+const ALTURA_DO_RODAPE = 110
 
 interface Faixa { x0: number; x1: number; y0: number; y1: number }
 interface Regiao { busca: Faixa; colunas: { x0: number; x1: number } }
@@ -397,4 +400,9 @@ export function recortarNome(quadro: Quadro, cantos: Ponto[], modo: 'tinta' | 'c
     contexto.drawImage(origem, 0, 0, saida.width, saida.height)
   }
   return saida
+}
+
+export function recortarRodape(quadro: Quadro, cantos: Ponto[]) {
+  const { cinza, w, h } = amostrar(quadro, cantos, { ...RODAPE, ...RODAPE_ALTURA })
+  return ampliar(esticarContraste(cinza), w, h, ALTURA_DO_RODAPE / h)
 }
