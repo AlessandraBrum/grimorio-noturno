@@ -1,5 +1,16 @@
 [
   {
+    "data": "2026-12-26",
+    "pt": {
+      "titulo": "Links de contato atualizados no Sobre",
+      "texto": "Links de contato atualizados na página \"Sobre\". Novos links adicionados."
+    },
+    "en": {
+      "titulo": "Updated contact links on the About page",
+      "texto": "Contact links updated on the \"About\" page. New links added."
+    }
+  },
+  {
     "data": "2026-12-18",
     "pt": {
       "titulo": "Sugestões com nomes em português",
