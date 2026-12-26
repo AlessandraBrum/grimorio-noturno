@@ -6,6 +6,8 @@ const LUNA_SOFTWARES = 'https://lunasoftwares.com/'
 
 const LINKS_DA_AUTORA = [
   { chave: 'lunaSite', href: LUNA_SOFTWARES },
+  { chave: 'portfolioSite', href: PORTFOLIO },
+  { chave: 'brumphometSite', href: 'https://brumphomet.com/' },
 ] as const
 
 const REDES_DA_AUTORA = [
